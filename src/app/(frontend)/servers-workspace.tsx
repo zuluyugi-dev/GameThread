@@ -1,0 +1,31 @@
+"use client"
+
+import { useEffect, useRef, useState } from "react"
+import Link from "next/link"
+import { useVG, type VGServer } from "./vg-store"
+
+export function ServersWorkspace() {
+  const { servers, users, updateServer, deleteServer } = useVG()
+  const [query, setQuery] = useState("")
+  const [status, setStatus] = useState("All statuses")
+  const [period, setPeriod] = useState("Any time")
+  const [undo, setUndo] = useState<{id:string;status:VGServer["status"]} | null>(null)
+  const [removing, setRemoving] = useState<VGServer | null>(null)
+  const dialog = useRef<HTMLDialogElement>(null)
+  useEffect(() => { if (removing) dialog.current?.showModal(); else dialog.current?.close() }, [removing])
+  useEffect(() => { if (!undo) return; const timer = window.setTimeout(() => setUndo(null), 10000); return () => window.clearTimeout(timer) }, [undo])
+  const changeStatus = (server:VGServer, next:VGServer["status"]) => { updateServer(server.id,{status:next}); setUndo({id:server.id,status:server.status}) }
+  const cutoff = period === "Last 7 days" ? Date.now() - 7 * 86400000 : period === "Last 30 days" ? Date.now() - 30 * 86400000 : null
+  const owner = (id: string) => { const user = users.find(item => item.id === id); return user?.profile.displayName || user?.username || "Unknown member" }
+  const filtered = servers.filter(server => `${server.name} ${server.game} ${server.plan} ${server.receiptNo} ${server.region} ${owner(server.ownerId)}`.toLowerCase().includes(query.toLowerCase()) && (status === "All statuses" || status === server.status) && (cutoff === null || new Date(server.createdAt).getTime() >= cutoff))
+  const running = servers.filter(server => server.status === "Running").length
+  return <div className="server-workspace">
+    <header className="pulse-heading"><div><span className="pulse-eyebrow">GAMETHREAD ADMIN / OPERATIONS</span><h1>Servers</h1><p>Manage hosting records, account ownership, and server availability.</p></div><div className="pulse-tools"><span className="pulse-demo">Hosting</span><Link className="server-gold-action" href="/server-hosting">View hosting plans</Link></div></header>
+    <div className="server-summary">{[[servers.length,"Server records"],[running,"Running"],[servers.reduce((sum,server)=>sum+server.players,0),"Demo players"],[servers.filter(server=>server.status === "Provisioning").length,"Provisioning"]].map(([value,label])=><article key={label}><span>{label}</span><strong>{value}</strong></article>)}</div>
+    {undo && <div className="server-undo" role="status"><span>Server status updated.</span><button type="button" onClick={()=>{updateServer(undo.id,{status:undo.status});setUndo(null)}}>Undo</button></div>}
+    <section className="server-fleet"><header><div><h2>Server fleet</h2><p>Simulated hosting records. No actual servers are started.</p></div><span>{filtered.length} records</span></header><div className="server-filters"><label><span className="sr-only">Search servers</span><input type="search" value={query} onChange={event=>setQuery(event.target.value)} placeholder="Search servers, games, or owners…" /></label><label><span className="sr-only">Server status</span><select value={status} onChange={event=>setStatus(event.target.value)}>{["All statuses","Running","Stopped","Provisioning","Suspended","Cancelled"].map(item=><option key={item}>{item}</option>)}</select></label><label><span className="sr-only">Server date range</span><select value={period} onChange={event=>setPeriod(event.target.value)}><option>Any time</option><option>Last 7 days</option><option>Last 30 days</option></select></label></div>
+      {filtered.length ? <div className="server-card-grid">{filtered.map(server=><article className="server-record" key={server.id}><div className="server-record-heading"><div><span>{server.game}</span><h3>{server.name}</h3></div><span className={`server-state ${server.status === "Running" ? "running" : ""}`}>{server.status}</span></div><dl><div><dt>Owner</dt><dd>{owner(server.ownerId)}</dd></div><div><dt>Region</dt><dd>{server.region}</dd></div><div><dt>Plan</dt><dd>{server.plan}</dd></div><div><dt>Players</dt><dd>{server.players} / {server.maxPlayers}</dd></div><div><dt>Receipt</dt><dd>{server.receiptNo}</dd></div><div><dt>Created</dt><dd>{new Date(server.createdAt).toLocaleDateString()}</dd></div></dl><div className="server-resource"><span>Demo CPU <strong>{server.cpu}%</strong></span><meter min="0" max="100" value={server.cpu} aria-label={`Demo CPU for ${server.name}`} /></div><footer><label><span className="sr-only">Status for {server.name}</span><select value={server.status} onChange={event=>changeStatus(server,event.target.value as VGServer["status"])}>{["Provisioning","Running","Stopped","Suspended","Cancelled"].map(item=><option key={item}>{item}</option>)}</select></label><button type="button" className="server-remove" onClick={()=>setRemoving(server)}>Remove record</button></footer></article>)}</div> : <div className="server-empty"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><rect x="7" y="7" width="34" height="13" rx="3"/><rect x="7" y="28" width="34" height="13" rx="3"/><path d="M13 13h2m-2 21h2m8-21h12m-12 21h12"/></svg><h3>{servers.length ? "No matching servers" : "Your fleet starts here"}</h3><p>{servers.length ? "Try another search or status." : "Hosting orders will appear here as manageable demo server records."}</p>{servers.length ? <button className="server-gold-action" type="button" onClick={()=>{setQuery("");setStatus("All statuses");setPeriod("Any time")}}>Clear filters</button> : <Link className="server-gold-action" href="/server-hosting">Explore hosting plans</Link>}</div>}
+    </section>
+    <dialog ref={dialog} className="server-confirm" onCancel={()=>setRemoving(null)} onClick={event=>{if(event.target===event.currentTarget)setRemoving(null)}}><h2>Remove server record?</h2><p>{removing?.name} will be removed from the demo fleet. This does not affect an actual server.</p><div><button type="button" onClick={()=>setRemoving(null)}>Keep record</button><button type="button" className="server-remove" onClick={()=>{if(removing)deleteServer(removing.id);setRemoving(null)}}>Remove record</button></div></dialog>
+  </div>
+}

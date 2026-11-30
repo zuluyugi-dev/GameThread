@@ -1,0 +1,173 @@
+/* Shared controls for every player, admin, checkout and accessibility screen. */
+#root .site-shell .access-panel {
+  width: min(360px, calc(100% - 32px));
+  bottom: auto;
+  max-height: calc(100dvh - 32px);
+  padding: 20px;
+}
+#root .site-shell .access-panel .panel-head { gap: 16px; align-items: center; }
+#root .site-shell .access-panel .panel-head h2 { margin: 6px 0 0; font-size: calc(20px * var(--text-scale, 1)); line-height: 1.3; }
+#root .site-shell .access-panel .panel-head .icon-button { flex: 0 0 44px; }
+#root .site-shell .access-panel > label { margin-top: 18px; }
+#root .site-shell .access-panel .toggle-row { min-height: 48px; gap: 16px; cursor: pointer; }
+#root .site-shell .access-panel .toggle-row strong { color: var(--text); font-size: calc(13px * var(--text-scale, 1)); }
+#root .site-shell .access-panel .toggle-row small { font-size: calc(11px * var(--text-scale, 1)); line-height: 1.5; }
+#root .site-shell .access-panel .toggle-row input[type="checkbox"] {
+  appearance: none;
+  position: relative;
+  display: block;
+  width: 44px;
+  height: 26px;
+  min-height: 26px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--panel-2);
+  cursor: pointer;
+}
+#root .site-shell .access-panel .toggle-row input[type="checkbox"]::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--muted);
+  transition: transform .18s ease;
+}
+#root .site-shell .access-panel .toggle-row input[type="checkbox"]:checked { background: var(--yellow); border-color: var(--yellow); }
+#root .site-shell .access-panel .toggle-row input[type="checkbox"]:checked::after { transform: translateX(18px); background: #171717; }
+#root .site-shell .access-panel .panel-note { margin: 14px 0 0; font-size: calc(11px * var(--text-scale, 1)); }
+@media (prefers-reduced-motion: reduce) {
+  #root .site-shell .access-panel .toggle-row input[type="checkbox"]::after { transition: none; }
+}
+@media (forced-colors: active) {
+  #root .site-shell .access-panel .toggle-row input[type="checkbox"] { border-color: ButtonText; background: Canvas; }
+  #root .site-shell .access-panel .toggle-row input[type="checkbox"]::after { background: ButtonText; }
+  #root .site-shell .access-panel .toggle-row input[type="checkbox"]:checked { background: Highlight; }
+  #root .site-shell .access-panel .toggle-row input[type="checkbox"]:checked::after { background: HighlightText; }
+}
+
+:root {
+  --scroll-track: #111315;
+  --scroll-thumb: #62605a;
+  --scroll-thumb-hover: #bba474;
+}
+html { scrollbar-gutter: stable; }
+html, body, #root .site-shell, #root .site-shell * {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+}
+html:has(.site-shell.light-mode), .site-shell.light-mode {
+  --scroll-track: #e5e6e3;
+  --scroll-thumb: #8a8b83;
+  --scroll-thumb-hover: #62573d;
+}
+html:has(.site-shell.mode-high-contrast), .site-shell.mode-high-contrast {
+  --scroll-track: #000;
+  --scroll-thumb: #fff;
+  --scroll-thumb-hover: #ffea00;
+}
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--scroll-track); border-radius: 999px; }
+::-webkit-scrollbar-thumb { border: 2px solid var(--scroll-track); border-radius: 999px; background: var(--scroll-thumb); }
+::-webkit-scrollbar-thumb:hover { background: var(--scroll-thumb-hover); }
+::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+
+#root .site-shell select:not([multiple]) {
+  --select-bg: #1b1d1f;
+  --select-hover: #292b2d;
+  --select-text: #f4f2ed;
+  --select-muted: #acaeae;
+  --select-border: #46484a;
+  --select-gold: #f3c766;
+  --select-selection: #f3c76616;
+  padding: 11px 15px;
+  border: 1px solid var(--select-border);
+  border-radius: 12px;
+  background: linear-gradient(120deg, #222426, var(--select-bg));
+  color: var(--select-text);
+  font-weight: 500;
+  line-height: 1.4;
+  color-scheme: dark;
+  cursor: pointer;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+#root .site-shell select:not([multiple]):hover:not(:disabled) { border-color: #77756d; }
+#root .site-shell select:not([multiple]):focus-visible { outline: 2px solid var(--select-gold); outline-offset: 3px; }
+#root .site-shell select:not([multiple]):disabled { opacity: .5; cursor: not-allowed; }
+#root .site-shell select option { background: var(--select-bg); color: var(--select-text); }
+#root .site-shell.light-mode select:not([multiple]) {
+  --select-bg: #fff;
+  --select-hover: #f0f1ed;
+  --select-text: #202522;
+  --select-muted: #72786f;
+  --select-border: #bdc2ba;
+  --select-gold: #88611b;
+  --select-selection: #bd8c2e18;
+  background: #fff;
+  color-scheme: light;
+}
+#root .site-shell.mode-high-contrast select:not([multiple]) {
+  --select-bg: #000;
+  --select-hover: #222;
+  --select-text: #fff;
+  --select-muted: #fff;
+  --select-border: #fff;
+  --select-gold: #ffea00;
+  --select-selection: #ffea0022;
+  background: #000;
+}
+/* Progressive native picker: preserves option semantics, typeahead, forms and keyboard navigation. */
+@supports (appearance: base-select) {
+  #root .site-shell select:not([multiple]),
+  #root .site-shell select:not([multiple])::picker(select) { appearance: base-select; }
+  #root .site-shell select:not([multiple]) { display: inline-flex; align-items: center; justify-content: space-between; gap: 16px; background-image: none; background-color: var(--select-bg); }
+  #root .site-shell select:not([multiple])::picker-icon { content: ""; width: 7px; height: 7px; flex-shrink: 0; margin-left: auto; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; color: var(--select-muted); rotate: 45deg; transition: rotate .15s ease; }
+  #root .site-shell select:not([multiple]):open { border-color: var(--select-gold); box-shadow: 0 0 0 3px var(--select-selection); }
+  #root .site-shell select:not([multiple]):open::picker-icon { color: var(--select-gold); rotate: 225deg; }
+  #root .site-shell select:not([multiple])::picker(select) {
+    min-width: anchor-size(width);
+    max-height: min(320px, 55dvh);
+    margin-block: 7px;
+    padding: 6px;
+    overflow-y: auto;
+    border: 1px solid var(--select-border);
+    border-radius: 14px;
+    background: var(--select-bg);
+    color: var(--select-text);
+    box-shadow: 0 16px 44px #0007, inset 0 1px 0 #ffffff08;
+    scrollbar-width: thin;
+    scrollbar-color: var(--scroll-thumb) var(--select-bg);
+  }
+  #root .site-shell select:not([multiple]) option {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--select-text);
+    font-size: calc(13px * var(--text-scale, 1));
+    font-weight: 400;
+    line-height: 1.4;
+    cursor: pointer;
+  }
+  #root .site-shell select:not([multiple]) option:hover,
+  #root .site-shell select:not([multiple]) option:focus { outline: none; background: var(--select-hover); }
+  #root .site-shell select:not([multiple]) option:checked { border-color: #f3c76625; background: var(--select-selection); color: var(--select-gold); font-weight: 600; }
+  #root .site-shell select:not([multiple]) option::checkmark { content: "✓"; order: 1; margin-left: auto; color: var(--select-gold); font-size: calc(15px * var(--text-scale, 1)); }
+  #root .site-shell select:not([multiple]) option:disabled { opacity: .45; cursor: not-allowed; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #root .site-shell select:not([multiple]), #root .site-shell select:not([multiple])::picker-icon { transition: none; }
+}
+@media (forced-colors: active) {
+  html, body, #root .site-shell, #root .site-shell * { scrollbar-color: auto; }
+  #root .site-shell select:not([multiple]), #root .site-shell select:not([multiple])::picker(select) { border-color: ButtonText; background: Canvas; color: CanvasText; }
+}

@@ -1,0 +1,214 @@
+/* Single palette source. Theme switches only change these semantic roles. */
+:root { --brand-red-bright: #f1594b; }
+html[data-vera-theme="dark"][data-vera-mode="default"], #root .site-shell.mode-default:not(.light-mode) {
+  --theme-page: #292f36;
+  --theme-surface: #343b43;
+  --theme-raised: #414951;
+  --theme-border: #515a64;
+  --theme-border-strong: #818a94;
+  --theme-ink: #faf5f1;
+  --theme-muted: #e0dbd8;
+  --theme-subtle: #c2bcb8;
+  --theme-accent: #a41f13;
+  --theme-on-accent: #faf5f1;
+  --theme-accent-text: #ff9d90;
+  --theme-hover: #523e40;
+  --theme-on-hover: #faf5f1;
+  --theme-image-accent: #ff7568;
+  --theme-danger: #ff9d90;
+  --theme-scroll: #818a94;
+  color-scheme: dark;
+}
+html[data-vera-theme="dark"][data-vera-mode="protanopia"], #root .site-shell.mode-protanopia:not(.light-mode) {
+  --theme-page: #0b121b;
+  --theme-surface: #142131;
+  --theme-raised: #1e3045;
+  --theme-border: #354b62;
+  --theme-border-strong: #68829c;
+  --theme-ink: #f1f7ff;
+  --theme-muted: #c2d4e5;
+  --theme-subtle: #9bb3cb;
+  --theme-accent: #8dcfff;
+  --theme-on-accent: #111;
+  --theme-accent-text: #8dcfff;
+  --theme-hover: #29425c;
+  --theme-on-hover: #f1f7ff;
+  --theme-image-accent: #8dcfff;
+  --theme-danger: #ff9aa7;
+  --theme-scroll: #68829c;
+  color-scheme: dark;
+}
+html[data-vera-theme="dark"][data-vera-mode="deuteranopia"], #root .site-shell.mode-deuteranopia:not(.light-mode) {
+  --theme-page: #17130d;
+  --theme-surface: #262016;
+  --theme-raised: #373023;
+  --theme-border: #594b34;
+  --theme-border-strong: #9a8259;
+  --theme-ink: #fff8e9;
+  --theme-muted: #e1d2b5;
+  --theme-subtle: #c0ab84;
+  --theme-accent: #ffdb80;
+  --theme-on-accent: #17130a;
+  --theme-accent-text: #ffdb80;
+  --theme-hover: #4b3d25;
+  --theme-on-hover: #fff5dd;
+  --theme-image-accent: #ffdb80;
+  --theme-danger: #ff9aa7;
+  --theme-scroll: #9a8259;
+  color-scheme: dark;
+}
+html[data-vera-theme="dark"][data-vera-mode="tritanopia"], #root .site-shell.mode-tritanopia:not(.light-mode) {
+  --theme-page: #181018;
+  --theme-surface: #291c29;
+  --theme-raised: #3b2939;
+  --theme-border: #60435a;
+  --theme-border-strong: #a47b96;
+  --theme-ink: #fff3f9;
+  --theme-muted: #e4c9d9;
+  --theme-subtle: #c5a5b9;
+  --theme-accent: #ffb3cb;
+  --theme-on-accent: #21101a;
+  --theme-accent-text: #ffb3cb;
+  --theme-hover: #513649;
+  --theme-on-hover: #fff3f9;
+  --theme-image-accent: #ffb3cb;
+  --theme-danger: #ff9aa7;
+  --theme-scroll: #a47b96;
+  color-scheme: dark;
+}
+html[data-vera-theme="dark"][data-vera-mode="high-contrast"], #root .site-shell.mode-high-contrast:not(.light-mode) {
+  --theme-page: #000;
+  --theme-surface: #000;
+  --theme-raised: #000;
+  --theme-border: #fff;
+  --theme-border-strong: #fff;
+  --theme-ink: #fff;
+  --theme-muted: #fff;
+  --theme-subtle: #fff;
+  --theme-accent: #ffea00;
+  --theme-on-accent: #000;
+  --theme-accent-text: #ffea00;
+  --theme-hover: #fff;
+  --theme-on-hover: #000;
+  --theme-image-accent: #ffea00;
+  --theme-danger: #ff9aa7;
+  --theme-scroll: #fff;
+  color-scheme: dark;
+}
+:root, html[data-vera-theme="light"][data-vera-mode="default"], #root .site-shell.mode-default.light-mode {
+  --theme-page: #e0dbd8;
+  --theme-surface: #faf5f1;
+  --theme-raised: #eee8e4;
+  --theme-border: #cec6c1;
+  --theme-border-strong: #8b807c;
+  --theme-ink: #292f36;
+  --theme-muted: #50565e;
+  --theme-subtle: #5e5c5c;
+  --theme-accent: #a41f13;
+  --theme-on-accent: #faf5f1;
+  --theme-accent-text: #a41f13;
+  --theme-hover: #f0d9d4;
+  --theme-on-hover: #7e170f;
+  --theme-image-accent: #ff7568;
+  --theme-danger: #a41f13;
+  --theme-scroll: #8b807c;
+  color-scheme: light;
+}
+html[data-vera-theme="light"][data-vera-mode="protanopia"], #root .site-shell.mode-protanopia.light-mode {
+  --theme-page: #eef4fa;
+  --theme-surface: #fbfdff;
+  --theme-raised: #e1edf7;
+  --theme-border: #c7d7e6;
+  --theme-border-strong: #91abc2;
+  --theme-ink: #162a3b;
+  --theme-muted: #3c586e;
+  --theme-subtle: #526c81;
+  --theme-accent: #075b92;
+  --theme-on-accent: #fff;
+  --theme-accent-text: #075b92;
+  --theme-hover: #dceef9;
+  --theme-on-hover: #075b92;
+  --theme-image-accent: #8dcfff;
+  --theme-danger: #b42336;
+  --theme-scroll: #91abc2;
+  color-scheme: light;
+}
+html[data-vera-theme="light"][data-vera-mode="deuteranopia"], #root .site-shell.mode-deuteranopia.light-mode {
+  --theme-page: #f8f2e5;
+  --theme-surface: #fffcf3;
+  --theme-raised: #f1e5ca;
+  --theme-border: #dfcfaa;
+  --theme-border-strong: #b69b64;
+  --theme-ink: #382a12;
+  --theme-muted: #665331;
+  --theme-subtle: #7b633a;
+  --theme-accent: #785500;
+  --theme-on-accent: #fff;
+  --theme-accent-text: #785500;
+  --theme-hover: #ead8af;
+  --theme-on-hover: #49300a;
+  --theme-image-accent: #ffdb80;
+  --theme-danger: #b42336;
+  --theme-scroll: #b69b64;
+  color-scheme: light;
+}
+html[data-vera-theme="light"][data-vera-mode="tritanopia"], #root .site-shell.mode-tritanopia.light-mode {
+  --theme-page: #f8f0f5;
+  --theme-surface: #fffafd;
+  --theme-raised: #f1e1eb;
+  --theme-border: #dfc7d5;
+  --theme-border-strong: #ba93aa;
+  --theme-ink: #382031;
+  --theme-muted: #68475d;
+  --theme-subtle: #7c596e;
+  --theme-accent: #97244a;
+  --theme-on-accent: #fff;
+  --theme-accent-text: #97244a;
+  --theme-hover: #f1e1eb;
+  --theme-on-hover: #97244a;
+  --theme-image-accent: #ffb3cb;
+  --theme-danger: #b42336;
+  --theme-scroll: #ba93aa;
+  color-scheme: light;
+}
+html[data-vera-theme="light"][data-vera-mode="high-contrast"], #root .site-shell.mode-high-contrast.light-mode {
+  --theme-page: #fff;
+  --theme-surface: #fff;
+  --theme-raised: #fff;
+  --theme-border: #000;
+  --theme-border-strong: #000;
+  --theme-ink: #000;
+  --theme-muted: #000;
+  --theme-subtle: #000;
+  --theme-accent: #000;
+  --theme-on-accent: #fff;
+  --theme-accent-text: #000;
+  --theme-hover: #000;
+  --theme-on-hover: #fff;
+  --theme-image-accent: #fff;
+  --theme-danger: #b42336;
+  --theme-scroll: #000;
+  color-scheme: light;
+}
+#root .site-shell {
+ --bg:var(--theme-page); --panel:var(--theme-surface); --panel-2:var(--theme-raised); --glass:var(--theme-surface);
+ --line:var(--theme-border); --line-strong:var(--theme-border-strong); --text:var(--theme-ink); --muted:var(--theme-muted); --faint:var(--theme-subtle);
+ --yellow:var(--theme-accent-text); --teal:var(--theme-accent-text); --yellow-soft:var(--theme-raised); --teal-soft:var(--theme-hover); --teal-line:var(--theme-border-strong); --danger:var(--theme-danger);
+ --campfire-panel:var(--theme-surface); --campfire-border:var(--theme-border);
+ --select-bg:var(--theme-raised); --select-hover:var(--theme-hover); --select-text:var(--theme-ink); --select-border:var(--theme-border-strong); --select-gold:var(--theme-accent-text);
+ --scroll-track:var(--theme-page); --scroll-thumb:var(--theme-scroll); --scroll-thumb-hover:var(--theme-accent-text);
+}
+html { --scroll-track:var(--theme-page); --scroll-thumb:var(--theme-scroll); --scroll-thumb-hover:var(--theme-accent-text); }
+html:has(#root .site-shell) { --scroll-track:var(--theme-page); --scroll-thumb:var(--theme-scroll); --scroll-thumb-hover:var(--theme-accent-text); }
+
+/* Derived chart roles share the selected palette. */
+.site-shell {
+  --theme-chart-primary: var(--theme-accent-text);
+  --theme-chart-secondary: var(--theme-ink);
+  --theme-chart-tertiary: var(--theme-subtle);
+  --theme-heat-0: var(--theme-raised);
+  --theme-heat-1: color-mix(in srgb,var(--theme-chart-primary) 20%,var(--theme-raised));
+  --theme-heat-2: color-mix(in srgb,var(--theme-chart-primary) 40%,var(--theme-raised));
+  --theme-heat-3: color-mix(in srgb,var(--theme-chart-primary) 60%,var(--theme-raised));
+  --theme-heat-4: color-mix(in srgb,var(--theme-chart-primary) 80%,var(--theme-raised));
+}

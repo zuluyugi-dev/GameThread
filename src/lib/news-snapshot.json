@@ -1,0 +1,464 @@
+[
+    {
+        "date":  "2016-01-20",
+        "title":  "UNDERTALE Updated. Steam Client Beta Issues Reminder",
+        "url":  "https://store.steampowered.com/news/app/391540/view/341513286997591455",
+        "slug":  "undertale"
+    },
+    {
+        "date":  "2016-01-20",
+        "title":  "UNDERTALE Updated. Steam Client Beta Issues Reminder",
+        "url":  "https://store.steampowered.com/news/app/391540/view/4249665521683184430",
+        "slug":  "undertale"
+    },
+    {
+        "date":  "2016-01-20",
+        "title":  "Steam Client Beta Update Compatibility Issues + Patch Soon",
+        "url":  "https://store.steampowered.com/news/app/391540/view/341513286995857431",
+        "slug":  "undertale"
+    },
+    {
+        "date":  "2026-10-30",
+        "title":  "Alexander, Warrior Jar Artisan Keycap has arrived!",
+        "url":  "https://store.steampowered.com/news/app/1245620/view/1847920302237841",
+        "slug":  "elden-ring"
+    },
+    {
+        "date":  "2026-10-05",
+        "title":  "STARSCOURGE RADAHN JOINS THE ELDEN RING FIGUARTS MINI SERIES",
+        "url":  "https://store.steampowered.com/news/app/1245620/view/1845383656393031",
+        "slug":  "elden-ring"
+    },
+    {
+        "date":  "2026-09-07",
+        "title":  "New Elden Ring Mini Replicas Arrive: Malenia, Messmer \u0026 Wylder",
+        "url":  "https://store.steampowered.com/news/app/1245620/view/1842846814452378",
+        "slug":  "elden-ring"
+    },
+    {
+        "date":  "2026-11-30",
+        "title":  "Community Wrap-Up - November 2026",
+        "url":  "https://store.steampowered.com/news/app/1621690/view/1850460852999731",
+        "slug":  "core-keeper"
+    },
+    {
+        "date":  "2026-11-30",
+        "title":  "Core Keeper x Dave the Diver is LIVE!",
+        "url":  "https://store.steampowered.com/news/app/1621690/view/1850460852998321",
+        "slug":  "core-keeper"
+    },
+    {
+        "date":  "2026-11-30",
+        "title":  "1.3.1.1 - Minor Update",
+        "url":  "https://store.steampowered.com/news/app/1621690/view/1850460852998320",
+        "slug":  "core-keeper"
+    },
+    {
+        "date":  "2026-11-30",
+        "title":  "11/30 Patch Notes",
+        "url":  "https://store.steampowered.com/news/app/1868140/view/1850460852997856",
+        "slug":  "dave-the-diver"
+    },
+    {
+        "date":  "2026-11-24",
+        "title":  "Another Year of Diving Together! 🐟",
+        "url":  "https://store.steampowered.com/news/app/1868140/view/1849827110445019",
+        "slug":  "dave-the-diver"
+    },
+    {
+        "date":  "2026-11-19",
+        "title":  "🤿DAVE THE DIVER × MADRINAS🥤",
+        "url":  "https://store.steampowered.com/news/app/1868140/view/1849827110429756",
+        "slug":  "dave-the-diver"
+    },
+    {
+        "date":  "2026-11-27",
+        "title":  "Hollow Knight: Silksong - Sea of Sorrow, free for all players December 11!",
+        "url":  "https://store.steampowered.com/news/app/1030300/view/1850460852990035",
+        "slug":  "silksong"
+    },
+    {
+        "date":  "2026-03-16",
+        "title":  "Patch Version 1.0.30000 Now Live",
+        "url":  "https://store.steampowered.com/news/app/1030300/view/1826992588600612",
+        "slug":  "silksong"
+    },
+    {
+        "date":  "2025-12-16",
+        "title":  "Hollow Knight: Silksong - Sea of Sorrow is coming in 2026!",
+        "url":  "https://store.steampowered.com/news/app/1030300/view/1818752592134652",
+        "slug":  "silksong"
+    },
+    {
+        "date":  "2026-03-27",
+        "title":  "Patch Version 1.5.12620 Now Live",
+        "url":  "https://store.steampowered.com/news/app/367520/view/1828441623103525",
+        "slug":  "hollow-knight"
+    },
+    {
+        "date":  "2026-02-05",
+        "title":  "Patch Version 1.5.12459 Now Live",
+        "url":  "https://store.steampowered.com/news/app/367520/view/1823825466498013",
+        "slug":  "hollow-knight"
+    },
+    {
+        "date":  "2022-08-11",
+        "title":  "Cross-platform Cloud Saves",
+        "url":  "https://store.steampowered.com/news/app/367520/view/4607764924148396062",
+        "slug":  "hollow-knight"
+    },
+    {
+        "date":  "2026-11-24",
+        "title":  "New Hades II Merchandise!",
+        "url":  "https://store.steampowered.com/news/app/1145350/view/1849827110444254",
+        "slug":  "hades-ii"
+    },
+    {
+        "date":  "2026-09-25",
+        "title":  "Noclip Making-Of Doc, Concert Video, \u0026 More!",
+        "url":  "https://store.steampowered.com/news/app/1145350/view/1844751498225060",
+        "slug":  "hades-ii"
+    },
+    {
+        "date":  "2026-07-28",
+        "title":  "Post-Launch Patch 2 - Hotfix 5",
+        "url":  "https://store.steampowered.com/news/app/1145350/view/1839041357038855",
+        "slug":  "hades-ii"
+    },
+    {
+        "date":  "2026-11-19",
+        "title":  "A Grand Day for a Repentance+ Update!",
+        "url":  "https://store.steampowered.com/news/app/250900/view/1849827110430194",
+        "slug":  "isaac-rebirth"
+    },
+    {
+        "date":  "2026-07-10",
+        "title":  "Bonus Discounts? WTF!?",
+        "url":  "https://store.steampowered.com/news/app/250900/view/1837955055357553",
+        "slug":  "isaac-rebirth"
+    },
+    {
+        "date":  "2026-04-11",
+        "title":  "Repentance Online 1.9.7.16!",
+        "url":  "https://store.steampowered.com/news/app/250900/view/1829528821311544",
+        "slug":  "isaac-rebirth"
+    },
+    {
+        "date":  "2026-11-20",
+        "title":  "Stardew Valley Merchandise Spotlight",
+        "url":  "https://store.steampowered.com/news/app/413150/view/1849827110433709",
+        "slug":  "stardew-valley"
+    },
+    {
+        "date":  "2026-02-26",
+        "title":  "Stardew Valley 10-year Anniversary",
+        "url":  "https://store.steampowered.com/news/app/413150/view/1825727806709248",
+        "slug":  "stardew-valley"
+    },
+    {
+        "date":  "2025-11-21",
+        "title":  "Stardew Valley Merchandise by Fangamer -- Special Promotion",
+        "url":  "https://store.steampowered.com/news/app/413150/view/1816849002015096",
+        "slug":  "stardew-valley"
+    },
+    {
+        "date":  "2026-02-24",
+        "title":  "ANNOUNCING: TUNIC Playing Cards!",
+        "url":  "https://store.steampowered.com/news/app/553420/view/1825093633198666",
+        "slug":  "tunic"
+    },
+    {
+        "date":  "2026-01-23",
+        "title":  "Join 🦊 TUNIC 🗡️🛡️ Dev Andrew Shouldice for an AMA!",
+        "url":  "https://store.steampowered.com/news/app/553420/view/1822556746162561",
+        "slug":  "tunic"
+    },
+    {
+        "date":  "2025-12-01",
+        "title":  "TUNIC: Live in Concert is Coming to LONDON! 🇬🇧",
+        "url":  "https://store.steampowered.com/news/app/553420/view/1817483467046108",
+        "slug":  "tunic"
+    },
+    {
+        "date":  "2025-08-07",
+        "title":  "PC Mods Update",
+        "url":  "https://store.steampowered.com/news/app/782330/view/1807332909579930",
+        "slug":  "doom-eternal"
+    },
+    {
+        "date":  "2025-05-09",
+        "title":  "DOOM: The Dark Ages | Official Launch Trailer",
+        "url":  "https://store.steampowered.com/news/app/782330/view/1799088287870123",
+        "slug":  "doom-eternal"
+    },
+    {
+        "date":  "2025-01-24",
+        "title":  "DOOM: The Dark Ages - Gameplay Deep Dive",
+        "url":  "https://store.steampowered.com/news/app/782330/view/1789580505352228",
+        "slug":  "doom-eternal"
+    },
+    {
+        "date":  "2026-11-26",
+        "title":  "Terraria State of the Game - November 2026",
+        "url":  "https://store.steampowered.com/news/app/105600/view/1850460852986815",
+        "slug":  "terraria"
+    },
+    {
+        "date":  "2026-11-24",
+        "title":  "Terraria 1.4.6: Crossplay Phase One Launches Today!",
+        "url":  "https://store.steampowered.com/news/app/105600/view/1849827110446549",
+        "slug":  "terraria"
+    },
+    {
+        "date":  "2026-10-29",
+        "title":  "Terraria State of the Game - October 2026",
+        "url":  "https://store.steampowered.com/news/app/105600/view/1847920302235929",
+        "slug":  "terraria"
+    },
+    {
+        "date":  "2026-05-05",
+        "title":  "Steam Deckbuilders Fest \u0026 Balatro Vinyl Figures",
+        "url":  "https://store.steampowered.com/news/app/2379780/view/1831432155580317",
+        "slug":  "balatro"
+    },
+    {
+        "date":  "2025-11-04",
+        "title":  "Balatro Calendar",
+        "url":  "https://store.steampowered.com/news/app/2379780/view/1815034433039167",
+        "slug":  "balatro"
+    },
+    {
+        "date":  "2025-02-24",
+        "title":  "Welcoming Friends of Jimbo 4!",
+        "url":  "https://store.steampowered.com/news/app/2379780/view/1792116353331151",
+        "slug":  "balatro"
+    },
+    {
+        "date":  "2026-10-16",
+        "title":  "1.16.111 : hotfixes - Next patch preview - Ode to Castlevania Soundtrack",
+        "url":  "https://store.steampowered.com/news/app/1794680/view/1846651706681529",
+        "slug":  "vampire-survivors"
+    },
+    {
+        "date":  "2026-08-30",
+        "title":  "1.16.107 - hotfixes",
+        "url":  "https://store.steampowered.com/news/app/1794680/view/1842212951307238",
+        "slug":  "vampire-survivors"
+    },
+    {
+        "date":  "2026-08-28",
+        "title":  "Legacy of the Bloodmoon is out now!",
+        "url":  "https://store.steampowered.com/news/app/1794680/view/1842212951303118",
+        "slug":  "vampire-survivors"
+    },
+    {
+        "date":  "2022-08-19",
+        "title":  "Swap Your Title Screen…with patch 1.3.4!!",
+        "url":  "https://store.steampowered.com/news/app/268910/view/4584121659785435376",
+        "slug":  "cuphead"
+    },
+    {
+        "date":  "2022-07-19",
+        "title":  "Improve your DLC…with Patch 1.3.3 !!",
+        "url":  "https://store.steampowered.com/news/app/268910/view/4937651144704366565",
+        "slug":  "cuphead"
+    },
+    {
+        "date":  "2022-06-29",
+        "title":  "Prepare for Cuphead DLC with Cupdate 1.3.2!",
+        "url":  "https://store.steampowered.com/news/app/268910/view/4474904295752171580",
+        "slug":  "cuphead"
+    },
+    {
+        "date":  "2026-04-01",
+        "title":  "Subnautica Free Weekend \u0026 Series Sale",
+        "url":  "https://store.steampowered.com/news/app/264710/view/1828894815555876",
+        "slug":  "subnautica"
+    },
+    {
+        "date":  "2025-10-03",
+        "title":  "Subnautica Security Hotfix",
+        "url":  "https://store.steampowered.com/news/app/264710/view/1811772772521971",
+        "slug":  "subnautica"
+    },
+    {
+        "date":  "2025-08-12",
+        "title":  "Subnautica 2025 Patch",
+        "url":  "https://store.steampowered.com/news/app/264710/view/1807332909744225",
+        "slug":  "subnautica"
+    },
+    {
+        "date":  "2024-12-17",
+        "title":  "NEVA Wins the Games for Impact Award at The Game Awards 2024!",
+        "url":  "https://store.steampowered.com/news/app/683320/view/1785774543691425",
+        "slug":  "gris"
+    },
+    {
+        "date":  "2024-11-27",
+        "title":  "NEVA Nominated for 3 Game Awards",
+        "url":  "https://store.steampowered.com/news/app/683320/view/1784506358985958",
+        "slug":  "gris"
+    },
+    {
+        "date":  "2024-10-18",
+        "title":  "NEVA | Behind the Scenes and Official Merchandise",
+        "url":  "https://store.steampowered.com/news/app/683320/view/6212244583179916611",
+        "slug":  "gris"
+    },
+    {
+        "date":  "2024-11-27",
+        "title":  "New Merch!",
+        "url":  "https://store.steampowered.com/news/app/504230/view/1784506358986604",
+        "slug":  "celeste"
+    },
+    {
+        "date":  "2021-03-29",
+        "title":  "V1.4.0.0 Changelog",
+        "url":  "https://store.steampowered.com/news/app/504230/view/4026755437314204797",
+        "slug":  "celeste"
+    },
+    {
+        "date":  "2026-08-18",
+        "title":  "New Posters Available Now",
+        "url":  "https://store.steampowered.com/news/app/753640/view/1840944183789266",
+        "slug":  "outer-wilds"
+    },
+    {
+        "date":  "2025-05-06",
+        "title":  "Outer Wilds Patch 16 is Now Available",
+        "url":  "https://store.steampowered.com/news/app/753640/view/1799088287781040",
+        "slug":  "outer-wilds"
+    },
+    {
+        "date":  "2024-11-23",
+        "title":  "New Merch Roundup",
+        "url":  "https://store.steampowered.com/news/app/753640/view/1783872412053751",
+        "slug":  "outer-wilds"
+    },
+    {
+        "date":  "2026-06-15",
+        "title":  "Dead Cells Stability Patch: Less Null Access, More Monster Slaying.",
+        "url":  "https://store.steampowered.com/news/app/588650/view/1835236783570585",
+        "slug":  "dead-cells"
+    },
+    {
+        "date":  "2026-06-07",
+        "title":  "Castlevania: Belmont\u0027s Curse Arrives on October 15th!",
+        "url":  "https://store.steampowered.com/news/app/588650/view/1834602721196560",
+        "slug":  "dead-cells"
+    },
+    {
+        "date":  "2026-02-12",
+        "title":  "A New Era for Castlevania?!",
+        "url":  "https://store.steampowered.com/news/app/588650/view/1824459501608234",
+        "slug":  "dead-cells"
+    },
+    {
+        "date":  "2026-10-20",
+        "title":  "Steam Achievement Sets Are Here!",
+        "url":  "https://store.steampowered.com/news/app/250760/view/1847286114026900",
+        "slug":  "shovel-knight"
+    },
+    {
+        "date":  "2026-05-31",
+        "title":  "Mina the Hollower is Out Now - New Steam Bundles Are Live!",
+        "url":  "https://store.steampowered.com/news/app/250760/view/1833968530896092",
+        "slug":  "shovel-knight"
+    },
+    {
+        "date":  "2025-06-06",
+        "title":  "Our Next Game Mina the Hollower: Release Date \u0026 Demo Announcement",
+        "url":  "https://store.steampowered.com/news/app/250760/view/1801617199438216",
+        "slug":  "shovel-knight"
+    },
+    {
+        "date":  "2026-11-24",
+        "title":  "New Hades Merchandise!",
+        "url":  "https://store.steampowered.com/news/app/1145360/view/1849827110444301",
+        "slug":  "hades"
+    },
+    {
+        "date":  "2026-06-16",
+        "title":  "Watch the Hades Orchestral Concert, Live from London!",
+        "url":  "https://store.steampowered.com/news/app/1145360/view/1835236783574995",
+        "slug":  "hades"
+    },
+    {
+        "date":  "2025-09-25",
+        "title":  "Hades II v1.0 Is Now Available!",
+        "url":  "https://store.steampowered.com/news/app/1145360/view/1811772772248756",
+        "slug":  "hades"
+    },
+    {
+        "date":  "2026-09-29",
+        "title":  "Portal 2 - Update",
+        "url":  "https://store.steampowered.com/news/app/620/view/1844751498235199",
+        "slug":  "portal-2"
+    },
+    {
+        "date":  "2026-06-29",
+        "title":  "Portal 2 - Update",
+        "url":  "https://store.steampowered.com/news/app/620/view/1836506165561121",
+        "slug":  "portal-2"
+    },
+    {
+        "date":  "2026-06-26",
+        "title":  "Portal 2 - Update",
+        "url":  "https://store.steampowered.com/news/app/620/view/1836506165554425",
+        "slug":  "portal-2"
+    },
+    {
+        "date":  "2026-10-30",
+        "title":  "The Neowsletter - October 2026",
+        "url":  "https://store.steampowered.com/news/app/646570/view/1847920302236890",
+        "slug":  "slay-the-spire"
+    },
+    {
+        "date":  "2026-09-25",
+        "title":  "The Neowsletter - September 2026",
+        "url":  "https://store.steampowered.com/news/app/646570/view/1844751498226174",
+        "slug":  "slay-the-spire"
+    },
+    {
+        "date":  "2026-08-14",
+        "title":  "The Neowsletter - August 2026",
+        "url":  "https://store.steampowered.com/news/app/646570/view/1840944183781033",
+        "slug":  "slay-the-spire"
+    },
+    {
+        "date":  "2026-11-23",
+        "title":  "Black Friday Deals on the Best of 2K.*",
+        "url":  "https://store.steampowered.com/news/app/632360/view/1849827110443086",
+        "slug":  "risk-of-rain-2"
+    },
+    {
+        "date":  "2026-10-14",
+        "title":  "Hallowed Concepts Hotfix",
+        "url":  "https://store.steampowered.com/news/app/632360/view/1846651706675727",
+        "slug":  "risk-of-rain-2"
+    },
+    {
+        "date":  "2026-10-08",
+        "title":  "Risk of Rain: Hallowed Concepts is Available Now!",
+        "url":  "https://store.steampowered.com/news/app/632360/view/1846018067930482",
+        "slug":  "risk-of-rain-2"
+    },
+    {
+        "date":  "2026-11-30",
+        "title":  "Hotfix 1.0.32",
+        "url":  "https://store.steampowered.com/news/app/892970/view/1850460852999237",
+        "slug":  "valheim"
+    },
+    {
+        "date":  "2026-11-26",
+        "title":  "Hotfix 1.0.31",
+        "url":  "https://store.steampowered.com/news/app/892970/view/1850460852985647",
+        "slug":  "valheim"
+    },
+    {
+        "date":  "2026-11-25",
+        "title":  "Vote For Valheim in the Steam Awards!",
+        "url":  "https://store.steampowered.com/news/app/892970/view/1850460852981078",
+        "slug":  "valheim"
+    }
+]

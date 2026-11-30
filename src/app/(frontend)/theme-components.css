@@ -1,0 +1,113 @@
+/* Theme consumers: geometry stays in component CSS; all shared color roles come
+   from theme-tokens.css. No light/dark or palette-specific component patches. */
+#root .site-shell { background:var(--theme-page); color:var(--theme-ink); }
+#root .site-shell :is(.site-header,.account-menu,.access-panel,.game-card,.campfire-panel,.campfire-post,.config-panel,.hosting-plan,.price-card,.dashboard-card,.saved-empty,.auth-card,.join-modal,.demo-dialog,.game-modal,.detail-at-glance,.detail-features article,.guide-tips li,.guide-quote,.guide-score,.guide-discussion,.guide-empty,.guide-hosting,.request-panel,.billing-plan) { background:var(--theme-surface); color:var(--theme-ink); border-color:var(--theme-border-strong); }
+#root .site-shell :is(.campfire-page,.hosting-showcase,.pricing-cinematic,.profile-cinematic) { background:var(--theme-page); }
+#root .site-shell :is(.campfire-search,.library-top .search-field,.modal-content,.modal-tabs,.modal-tools,.modal-footer,.tts-control,.card-tags > span,.campfire-game-nav > button:not(.active)) { background:var(--theme-raised); color:var(--theme-ink); border-color:var(--theme-border); }
+#root .site-shell :is(.game-info h3,.game-info p,.rating-value,.card-footer .status,.card-footer .official-link,.community-post-detail h2,.community-post-detail h3,.community-post-detail strong,.community-post-detail .lead,.community-comment p,.request-panel strong,.billing-plan > span,.auth-card h2,.demo-dialog h2,.join-modal h2) { color:var(--theme-ink); }
+#root .site-shell :is(.game-info > small,.rating-value small,.auth-card > p,.join-modal > p,.compose-intro,.compose-character-count,.community-comment small,.discussion-author div > span,.discussion-empty p,.demo-field,.demo-note,.panel-note,.speech-status,.toggle-row small,.community-comment .text-button) { color:var(--theme-muted); }
+#root .site-shell :is(.eyebrow,.join-eyebrow,.stars,.guide-tip-number,.guide-count,.membership-popular,.billing-plan strong) { color:var(--theme-accent-text); }
+#root .site-shell .campfire-page { --campfire-panel:var(--theme-surface); --campfire-border:var(--theme-border); }
+#root .site-shell :is(.button.primary,.button.checkout,.desktop-nav .plus-link,.pill.active,.campfire-game-nav > button.active,.pricing-cinematic > .toggle button.active,.pricing-cinematic .featured .membership-plan-head,.hosting-game.active::before,.campfire-guidelines li::before,.community-post-detail .discussion-composer .button.primary,.join-actions .primary,.stepper .done) { background:var(--theme-accent); color:var(--theme-on-accent); border-color:var(--theme-accent); }
+#root .site-shell .campfire-game-nav > button.active small,
+#root .site-shell .pricing-cinematic .featured .membership-plan-head :is(h2,p) { color:var(--theme-on-accent); }
+#root .site-shell :is(.button.secondary,.join-actions .secondary,.text-size-stepper button,.access-panel .icon-button,.access-reset,.community-post-detail .close-button,.community-compose .close-button,.auth-card .close-button,.join-close) { background:var(--theme-raised); color:var(--theme-ink); border-color:var(--theme-border-strong); }
+#root .site-shell .profile-preferences .button.secondary { background:var(--theme-raised); color:var(--theme-ink); border-color:var(--theme-border-strong); }
+#root .site-shell :is(.desktop-nav a,.account-menu a,.account-menu button,.button.secondary,.campfire-join,.community-post-detail .text-button,.text-size-stepper button,.access-panel button,.join-close,.close-button):hover:not(:disabled) { background:var(--theme-hover); color:var(--theme-on-hover); border-color:var(--theme-accent-text); }
+#root .site-shell :is(.button.primary,.button.checkout,.desktop-nav .plus-link,.pill.active,.discussion-composer .button.primary):hover:not(:disabled) { background:var(--theme-accent); color:var(--theme-on-accent); box-shadow:inset 0 0 0 2px var(--theme-on-accent); }
+#root .site-shell .account-menu .danger-text { color:var(--theme-danger); }
+#root .site-shell :is(a,button,input,textarea,select,summary):focus-visible { outline:2px solid var(--theme-accent-text); outline-offset:3px; }
+#root .site-shell :is(input:not([type="checkbox"]):not([type="range"]):not([type="color"]),textarea,select:not([multiple])) {
+ --select-bg:var(--theme-raised); --select-hover:var(--theme-hover); --select-text:var(--theme-ink); --select-muted:var(--theme-muted); --select-border:var(--theme-border-strong); --select-gold:var(--theme-accent-text); --select-selection:var(--theme-hover);
+ background:var(--theme-raised); color:var(--theme-ink); border-color:var(--theme-border-strong); color-scheme:inherit;
+}
+#root .site-shell :is(input,textarea)::placeholder { color:var(--theme-muted); opacity:1; }
+#root .site-shell .access-panel .toggle-row input[type="checkbox"] { background:var(--theme-raised); border-color:var(--theme-border-strong); }
+#root .site-shell .access-panel .toggle-row input[type="checkbox"]::after { background:var(--theme-muted); }
+#root .site-shell .access-panel .toggle-row input[type="checkbox"]:checked { background:var(--theme-accent); border-color:var(--theme-accent); }
+#root .site-shell .access-panel .toggle-row input[type="checkbox"]:checked::after { background:var(--theme-on-accent); }
+#root .site-shell .access-panel .text-size-stepper button:disabled { opacity:1; color:var(--theme-subtle); cursor:not-allowed; }
+#root .site-shell .community-post-detail :is(.demo-dialog-body,.community-comments,.community-comment,.discussion-composer) { border-color:var(--theme-border); }
+#root .site-shell .community-post-detail .community-comment { background:transparent; }
+#root .site-shell .community-post-detail .demo-dialog-body { scrollbar-color:var(--theme-scroll) var(--theme-page); }
+#root .site-shell .discussion-author-label { background:var(--theme-raised); color:var(--theme-accent-text); border-color:var(--theme-border-strong); }
+#root .site-shell .discussion-composer-avatar { background:var(--theme-raised); color:var(--theme-ink); }
+#root .site-shell .hosting-showcase .hosting-game.active::before,
+#root .site-shell .campfire-guidelines li::before { background:var(--theme-accent); color:var(--theme-on-accent); }
+#root .site-shell .hosting-showcase .hosting-hero { background:linear-gradient(0deg,#151719e8,#15171996 60%,#15171970),url('/game-covers/official/minecraft-feature-1.webp') center 45% / cover; }
+#root .site-shell .profile-cinematic .profile-head::after { background:linear-gradient(0deg,#171714c9,#17171470 45%,#17171438); }
+#root .site-shell :is(.pricing-head,.hosting-hero,.campfire-banner,.modal-hero) .eyebrow,
+#root .site-shell .hosting-showcase .hosting-visual strong { color:var(--theme-image-accent); }
+#root .site-shell .pricing-hero-copy { border-color:var(--theme-image-accent); }
+#root .site-shell .hosting-showcase .hosting-hero .demo-badge { background:#151719e8; color:var(--theme-image-accent); border-color:var(--theme-image-accent); }
+#root .site-shell .hosting-showcase .hosting-grid small { color:#f0f0f0; }
+#root .site-shell .game-modal .detail-save[aria-pressed="true"],
+#root .site-shell .game-modal .detail-save:hover,
+#root .site-shell .profile-cinematic .profile-head > .button { color:var(--theme-image-accent); border-color:var(--theme-image-accent); background:#151719d9; }
+#root .site-shell .game-modal .detail-save[aria-pressed="true"] .icon { fill:var(--theme-image-accent); }
+#root .site-shell .profile-cinematic .profile-head .plan-badge { background:#151719e8; color:var(--theme-image-accent); border-color:var(--theme-image-accent); }
+#root .site-shell .featured-dot[aria-current="true"] span { background:var(--theme-image-accent); }
+#root .site-shell .save-button.saved { color:var(--theme-image-accent); border-color:var(--theme-image-accent); }
+#root .site-shell .save-button.saved .icon { fill:var(--theme-image-accent); }
+#root .site-shell .library-section .game-card:hover { border-color:var(--theme-accent-text); }
+#root .site-shell .site-footer { border-color:var(--theme-border); }
+#root .site-shell .campfire-sort button.active { color:var(--theme-accent-text); border-color:var(--theme-accent-text); }
+#root .site-shell .profile-cinematic .billing-plan { background:var(--theme-raised); border-color:var(--theme-border-strong); }
+#root .site-shell .profile-cinematic .billing-plan strong { color:var(--theme-accent-text); }
+#root .site-shell .hosting-plan li .icon { color:var(--theme-accent-text); }
+#root .site-shell .community-compose .demo-dialog-actions { background:transparent; border-color:var(--theme-border); }
+#root .site-shell .join-continue,.site-shell .switch-auth button { color:var(--theme-accent-text); }
+@media(max-width:580px) {
+ #root .site-shell .featured-carousel .hero-content { background:var(--theme-page); }
+ #root .site-shell .featured-carousel .hero-content h1 { color:var(--theme-ink); }
+ #root .site-shell .featured-carousel .hero-content p { color:var(--theme-muted); }
+ #root .site-shell .featured-controls { color:var(--theme-ink); filter:none; }
+ #root .site-shell .featured-dot span { background:var(--theme-subtle); }
+ #root .site-shell .featured-dot[aria-current="true"] span { background:var(--theme-accent-text); }
+}
+@media(forced-colors:active) {
+ #root .site-shell :is(button,input,select,textarea) { forced-color-adjust:auto; }
+}
+#root .site-shell section.game-modal { background:var(--theme-page); }
+/* Header selection and identity use the same state roles as other controls. */
+#root .site-shell .desktop-nav a.active { background:var(--theme-raised); color:var(--theme-ink); }
+#root .site-shell .desktop-nav a.active:hover { background:var(--theme-hover); color:var(--theme-on-hover); }
+#root .site-shell .account-avatar { background:var(--theme-accent); color:var(--theme-on-accent); border-color:var(--theme-accent); }
+#root .site-shell .account-status { background:var(--theme-accent-text); border-color:var(--theme-surface); }
+#root .site-shell .account-trigger:hover,
+#root .site-shell .account-trigger[aria-expanded="true"] { background:var(--theme-hover); color:var(--theme-on-hover); border-color:var(--theme-border-strong); }
+#root .site-shell .account-trigger:focus-visible { outline-color:var(--theme-accent-text); }
+#root .site-shell .account-menu .menu-identity { color:var(--theme-ink); border-color:var(--theme-border); }
+#root .site-shell .account-menu .menu-identity small { color:var(--theme-muted); }
+/* Native picker options need paired foreground/background state roles too. */
+#root .site-shell select:not([multiple])::picker(select) { background:var(--theme-surface); color:var(--theme-ink); border-color:var(--theme-border-strong); }
+#root .site-shell select:not([multiple]) option { background:var(--theme-surface); color:var(--theme-ink); }
+#root .site-shell select:not([multiple]) option:hover,
+#root .site-shell select:not([multiple]) option:focus { background:var(--theme-hover); color:var(--theme-on-hover); }
+#root .site-shell select:not([multiple]) option:checked { background:var(--theme-accent); color:var(--theme-on-accent); border-color:var(--theme-accent); }
+#root .site-shell select:not([multiple]) option::checkmark { color:currentColor; }
+/* Icon foregrounds inherit the same interactive state as their parent. */
+#root .site-shell .account-trigger .account-chevron { color:inherit; }
+#root .site-shell .account-menu :is(a,button):hover .icon,
+#root .site-shell .account-menu :is(a,button):focus-visible .icon { color:inherit; }
+#root .site-shell .account-menu :is(a,button):hover,
+#root .site-shell .account-menu :is(a,button):focus-visible { background:var(--theme-hover); color:var(--theme-on-hover); }
+/* Shared badges: emphasized labels and quiet metadata use paired token roles. */
+#root .site-shell :is(.popular,.hosting-plan .popular) { background:var(--theme-accent); color:var(--theme-on-accent); border-color:var(--theme-accent); }
+#root .site-shell :is(.demo-badge,.type-tag,.plus-badge) { background:var(--theme-raised); color:var(--theme-accent-text); border-color:var(--theme-border-strong); }
+#root .site-shell .library-section > .pills .pill:not(.active) { background:var(--theme-raised); color:var(--theme-ink); border-color:var(--theme-border-strong); }
+#root .site-shell .library-section > .pills .pill.active { background:var(--theme-accent); color:var(--theme-on-accent); border-color:var(--theme-accent); }
+#root .site-shell .library-section > .pills .pill:hover:not(.active) { background:var(--theme-hover); color:var(--theme-on-hover); border-color:var(--theme-accent-text); }
+#root .site-shell .account-menu .danger-text:hover,
+#root .site-shell .account-menu .danger-text:focus-visible { background:var(--theme-hover); color:var(--theme-on-hover); }
+#root .site-shell .account-menu .danger-text:hover .icon,
+#root .site-shell .account-menu .danger-text:focus-visible .icon { color:inherit; }
+
+#root .site-shell .access-panel h3 { margin-block: 16px 8px; color: var(--theme-ink); }
+#root .site-shell .desktop-settings { color: var(--theme-ink); }
+#root .site-shell .desktop-settings:hover { background: var(--theme-hover); color: var(--theme-on-hover); }
+@media (max-width: 1000px) {
+  #root .site-shell .desktop-settings { display: none; }
+}
+
+#root .site-shell.mode-default .featured-dot[aria-current="true"] span { background:var(--theme-accent); }

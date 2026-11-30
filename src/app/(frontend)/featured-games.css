@@ -1,0 +1,28 @@
+.featured-carousel .featured-art { position: absolute; inset: 0; opacity: 0; transition: opacity .7s ease; }
+.featured-carousel .featured-art.is-current { opacity: 1; }
+.featured-carousel.hero { height: auto; aspect-ratio: 2.25; }
+.featured-carousel .featured-art .cover-image { object-fit: cover; object-position: center; }
+.featured-carousel .hero-shade { pointer-events: none; background: linear-gradient(90deg,#090b0df5 0%,#090b0dc2 25%,#090b0d35 62%,transparent 82%), linear-gradient(0deg,#090b0dc9,transparent 27%); }
+.featured-carousel .featured-copy { animation: featured-enter .65s ease both; }
+.featured-carousel .hero-content p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.featured-controls { position: absolute; left: 50%; transform: translateX(-50%); bottom: 12px; z-index: 4; display: flex; gap: 2px; align-items: center; color: #fff; filter: drop-shadow(0 1px 3px #000); }
+.featured-controls button { width: 44px; min-height: 44px; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; }
+.featured-controls button:hover { background: #ffffff20; }
+.featured-dots { max-width: calc(100vw - 155px); overflow-x: auto; scrollbar-width: none; display: flex; align-items: center; }
+.featured-controls .featured-dot { flex-shrink: 0; display: grid; place-items: center; width: 24px; min-height: 44px; padding: 0; }
+.featured-dot span { display: block; width: 5px; height: 5px; border-radius: 50%; background: #ffffff70; }
+.featured-dot[aria-current="true"] span { width: 8px; height: 8px; background: #f3c766; }
+.featured-controls .featured-pause { width: 28px; font-size: 12px; opacity: .65; }
+@keyframes featured-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.featured-static .featured-art { transition: none; }
+.featured-static .featured-copy { animation: none; }
+@media(max-width:580px) {
+ .featured-carousel.hero { height: auto; aspect-ratio: auto; padding-top: calc(100vw * 9 / 16); }
+ .featured-carousel .featured-art { bottom: auto; height: calc(100vw * 9 / 16); }
+ .featured-carousel .hero-content { width: 100%; padding: 22px 20px 78px; }
+ .featured-carousel .hero-shade { display: none; }
+ .featured-controls { bottom: 12px; }
+}
+@media(prefers-reduced-motion:reduce) { .featured-carousel .featured-art { transition: none; } .featured-carousel .featured-copy { animation: none; } }
+
+.featured-carousel.hero:hover .cover-image { transform: none; }

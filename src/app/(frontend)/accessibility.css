@@ -1,0 +1,27 @@
+/* Keep accessibility overrides after the visual theme so every control has an effect. */
+.site-shell.dyslexia-friendly :is(h1, h2, h3, h4, p, a, button, input, select, textarea, label, strong, small, span, li, td, th) {
+  font-family: Verdana, Arial, sans-serif !important;
+  letter-spacing: .04em !important;
+  word-spacing: .1em;
+}
+.site-shell.line-spacing-relaxed :is(p, li, label, td, .game-info > small) { line-height: 1.9 !important; }
+.site-shell.line-spacing-extra :is(p, li, label, td, .game-info > small) { line-height: 2.3 !important; }
+.site-shell:is(.line-spacing-relaxed, .line-spacing-extra, [data-text-enlarged]) .game-info > p {
+  display: block;
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+  -webkit-line-clamp: unset;
+}
+.site-shell[data-text-enlarged] .access-panel { overflow-wrap: anywhere; }
+.site-shell[data-text-enlarged] .header-actions { flex-shrink: 0; }
+.site-shell.reduce-motion *, .site-shell.reduce-motion *::before, .site-shell.reduce-motion *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+html:has(.site-shell.reduce-motion) { scroll-behavior: auto !important; }
+#root .site-shell .access-panel .speech-status { margin: 10px 0 0; font-size: calc(12px * var(--text-scale, 1)); line-height: 1.6; color: var(--muted); }
+#root .site-shell .access-panel .tts-control button { flex: 0 0 44px; min-height: 44px; }
+#root .site-shell .access-panel .tts-control button:disabled { opacity: .4; cursor: not-allowed; }
+#root .site-shell .access-panel .access-reset { width: 100%; margin-top: 18px; }

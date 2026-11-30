@@ -1,0 +1,106 @@
+[
+  {
+    "slug": "balatro",
+    "app": 2379780
+  },
+  {
+    "slug": "celeste",
+    "app": 504230
+  },
+  {
+    "slug": "core-keeper",
+    "app": 1621690
+  },
+  {
+    "slug": "cuphead",
+    "app": 268910
+  },
+  {
+    "slug": "dave-the-diver",
+    "app": 1868140
+  },
+  {
+    "slug": "dead-cells",
+    "app": 588650
+  },
+  {
+    "slug": "doom-eternal",
+    "app": 782330
+  },
+  {
+    "slug": "elden-ring",
+    "app": 1245620
+  },
+  {
+    "slug": "gris",
+    "app": 683320
+  },
+  {
+    "slug": "hades",
+    "app": 1145360
+  },
+  {
+    "slug": "hades-ii",
+    "app": 1145350
+  },
+  {
+    "slug": "hollow-knight",
+    "app": 367520
+  },
+  {
+    "slug": "isaac-rebirth",
+    "app": 250900
+  },
+  {
+    "slug": "outer-wilds",
+    "app": 753640
+  },
+  {
+    "slug": "portal-2",
+    "app": 620
+  },
+  {
+    "slug": "risk-of-rain-2",
+    "app": 632360
+  },
+  {
+    "slug": "shovel-knight",
+    "app": 250760
+  },
+  {
+    "slug": "silksong",
+    "app": 1030300
+  },
+  {
+    "slug": "slay-the-spire",
+    "app": 646570
+  },
+  {
+    "slug": "stardew-valley",
+    "app": 413150
+  },
+  {
+    "slug": "subnautica",
+    "app": 264710
+  },
+  {
+    "slug": "terraria",
+    "app": 105600
+  },
+  {
+    "slug": "tunic",
+    "app": 553420
+  },
+  {
+    "slug": "undertale",
+    "app": 391540
+  },
+  {
+    "slug": "valheim",
+    "app": 892970
+  },
+  {
+    "slug": "vampire-survivors",
+    "app": 1794680
+  }
+]

@@ -1,0 +1,13 @@
+.env*
+.git
+.next
+node_modules
+output
+.playwright-cli
+.cache
+.figaro
+.figma
+.tmp
+logs
+design-system
+*.tsbuildinfo

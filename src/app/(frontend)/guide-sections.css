@@ -1,0 +1,71 @@
+/* Shared guide language: charcoal surfaces, warm text, gold signals. */
+#root .game-modal .guide-section { color: var(--text); }
+#root .game-modal .guide-section-head { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-bottom: 26px; }
+#root .game-modal .guide-section .eyebrow { color: var(--yellow); font-size: calc(10px * var(--text-scale, 1)); letter-spacing: .14em; }
+#root .game-modal .guide-section h3 { margin: 8px 0 9px; font-size: calc(28px * var(--text-scale, 1)); font-weight: 650; line-height: 1.2; letter-spacing: -.035em; }
+#root .game-modal .guide-section h4 { margin: 0; font-size: calc(17px * var(--text-scale, 1)); font-weight: 600; line-height: 1.4; letter-spacing: -.015em; }
+#root .game-modal .guide-section p { margin: 0; color: var(--muted); font-size: calc(14px * var(--text-scale, 1)); line-height: 1.7; }
+#root .game-modal .guide-action { display: inline-flex; align-items: center; justify-content: center; gap: 9px; flex-shrink: 0; min-height: 44px; padding: 10px 16px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--panel); color: var(--text); font-size: calc(13px * var(--text-scale, 1)); font-weight: 550; text-align: center; }
+#root .game-modal .guide-action:hover { border-color: var(--yellow); color: var(--yellow); }
+#root .game-modal .guide-action-primary { background: var(--text); border-color: var(--text); color: var(--bg); }
+#root .game-modal .guide-action-primary:hover { background: var(--yellow); border-color: var(--yellow); color: var(--bg); }
+.guide-count { flex-shrink: 0; color: var(--faint); font-size: calc(12px * var(--text-scale, 1)); }
+#root .game-modal .guide-tips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+#root .game-modal .guide-tips li { min-width: 0; min-height: 190px; padding: 24px; border: 1px solid var(--line); border-radius: 15px; background: var(--panel); }
+.guide-tip-number { display: block; margin-bottom: 30px; color: var(--yellow); font-size: calc(24px * var(--text-scale, 1)); font-weight: 500; letter-spacing: -.04em; }
+#root .game-modal .guide-tips p { color: var(--text); font-size: calc(15px * var(--text-scale, 1)); }
+.guide-player-guides { margin-top: 28px; }
+.guide-resource { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 14px; padding-block: 20px; border-top: 1px solid var(--line); }
+#root .game-modal .guide-resource p { margin-top: 8px; }
+.guide-resource small { display: block; margin-top: 8px; color: var(--faint); font-size: calc(12px * var(--text-scale, 1)); }
+.guide-verdict-layout { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 18px; }
+.guide-quote { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; margin: 0; padding: 28px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+.guide-quote > .icon { color: var(--yellow); }
+#root .game-modal .guide-quote blockquote { margin: 20px 0; color: var(--text); font-size: calc(22px * var(--text-scale, 1)); font-style: normal; font-weight: 500; line-height: 1.5; letter-spacing: -.02em; }
+.guide-quote figcaption { color: var(--faint); font-size: calc(11px * var(--text-scale, 1)); line-height: 1.5; }
+.guide-score { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 28px 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+#root .game-modal .guide-score p { display: flex; align-items: baseline; gap: 8px; margin: 15px 0 5px; }
+.guide-score strong { color: var(--text); font-size: calc(52px * var(--text-scale, 1)); font-weight: 650; line-height: 1; letter-spacing: -.06em; }
+.guide-score .stars { margin-top: 8px; color: var(--yellow); font-size: calc(20px * var(--text-scale, 1)); letter-spacing: 0; }
+.guide-score small { margin-top: 9px; color: var(--faint); font-size: calc(11px * var(--text-scale, 1)); }
+.guide-community-invite { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 24px; margin-top: 24px; border-top: 1px solid var(--line); }
+#root .game-modal .guide-community-invite p { margin-top: 5px; }
+.guide-discussions { display: grid; gap: 16px; }
+.guide-discussion { padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+.guide-discussion-author { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+.guide-discussion-author strong { font-size: calc(13px * var(--text-scale, 1)); font-weight: 550; }
+.guide-discussion-author small { display: block; margin-top: 3px; color: var(--faint); font-size: calc(11px * var(--text-scale, 1)); }
+.guide-solved { display: inline-flex; align-items: center; gap: 5px; margin-left: auto; color: var(--yellow); font-size: calc(11px * var(--text-scale, 1)); }
+#root .game-modal .guide-discussion h4 a { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+#root .game-modal .guide-discussion h4 a:hover { color: var(--yellow); }
+#root .game-modal .guide-discussion > p { margin-top: 8px; max-width: 75ch; }
+.guide-discussion footer { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--faint); font-size: calc(11px * var(--text-scale, 1)); }
+.guide-discussion footer span { display: inline-flex; align-items: center; gap: 5px; }
+.guide-discussion footer span:last-child { margin-left: auto; }
+.guide-host-icon { display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 22px; border: 1px solid var(--line-strong); border-radius: 14px; background: var(--panel-2); color: var(--yellow); }
+.guide-empty { padding: 32px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+#root .game-modal .guide-empty p { max-width: 55ch; margin: 9px 0 20px; }
+.guide-hosting { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+.guide-hosting-copy { padding: 28px; }
+#root .game-modal .guide-hosting-copy h4 { font-size: calc(24px * var(--text-scale, 1)); letter-spacing: -.03em; }
+#root .game-modal .guide-hosting-copy p { max-width: 40ch; margin: 10px 0 22px; }
+.guide-hosting-features { display: grid; align-content: center; gap: 22px; margin: 0; padding: 28px; border-left: 1px solid var(--line); }
+.guide-hosting-features dt { display: flex; align-items: center; gap: 9px; color: var(--text); font-size: calc(14px * var(--text-scale, 1)); font-weight: 550; }
+.guide-hosting-features dt .icon { color: var(--yellow); }
+.guide-hosting-features dd { margin: 7px 0 0 27px; color: var(--muted); font-size: calc(12px * var(--text-scale, 1)); line-height: 1.6; }
+@media (max-width: 700px) {
+  #root .game-modal .guide-section-head { flex-wrap: wrap; gap: 16px; margin-bottom: 22px; }
+  #root .game-modal .guide-section h3 { font-size: calc(25px * var(--text-scale, 1)); }
+  #root .game-modal .guide-tips { grid-template-columns: 1fr; gap: 12px; }
+  #root .game-modal .guide-tips li { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 16px; min-height: 0; padding: 20px; align-items: start; }
+  .guide-tip-number { margin: 0; font-size: calc(20px * var(--text-scale, 1)); }
+  .guide-verdict-layout, .guide-hosting { grid-template-columns: 1fr; }
+  .guide-score { padding: 24px; }
+  .guide-quote { padding: 22px; }
+  #root .game-modal .guide-quote blockquote { font-size: calc(20px * var(--text-scale, 1)); }
+  .guide-community-invite, .guide-resource { align-items: flex-start; flex-direction: column; gap: 16px; }
+  .guide-discussion, .guide-empty, .guide-hosting-copy { padding: 20px; }
+  .guide-discussion-author { flex-wrap: wrap; }
+  .guide-hosting-features { padding: 24px 20px; border-left: 0; border-top: 1px solid var(--line); }
+  .guide-discussion footer span:last-child { margin-left: 0; }
+}

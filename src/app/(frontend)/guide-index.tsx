@@ -1,0 +1,19 @@
+"use client"
+import { useState } from "react"
+import Image from "next/image"
+import type { GameView } from "@/lib/games"
+import type { VGTip } from "./vg-store"
+
+function ActionIcon({ kind }: { kind: "add" | "edit" | "delete" | "book" }) {
+ const paths = {add:"M12 5v14M5 12h14",edit:"m15 4 5 5M4 20l5-1L21 7l-4-4L5 15ZM4 20h7",delete:"M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7",book:"M12 5C8 2 4 3 2 4v16c4-2 7-1 10 1 3-2 6-3 10-1V4c-3-1-7-2-10 1ZM12 5v16"}
+ return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[kind]}/></svg>
+}
+export function GuideIndex({ games, tips, onAdd, onEdit, onDelete }: { games: GameView[]; tips: VGTip[]; onAdd: () => void; onEdit: (tip: VGTip) => void; onDelete: (tip: VGTip) => void }) {
+ const [query,setQuery] = useState("")
+ const [gameId,setGameId] = useState("all")
+ const [status,setStatus] = useState("all")
+ const filtered = tips.filter(tip => (gameId === "all" || tip.gameId === gameId) && (status === "all" || tip.status === status) && `${tip.title} ${tip.description} ${games.find(game=>game.id===tip.gameId)?.title ?? ""}`.toLowerCase().includes(query.trim().toLowerCase()))
+ return <section className="guide-index"><header><div><h2>Guide tips <span>{tips.length}</span></h2><p>Manage quick, practical guide tips for your games.</p></div><button className="guide-index-primary" onClick={onAdd} type="button"><ActionIcon kind="add"/>New tip</button></header><div className="guide-index-toolbar"><label className="guide-index-search"><span className="sr-only">Search guide tips</span><input type="search" placeholder="Search guide tips…" value={query} onChange={event=>setQuery(event.target.value)}/></label><label><span className="sr-only">Filter by game</span><select value={gameId} onChange={event=>setGameId(event.target.value)}><option value="all">All games</option>{games.map(game=><option value={game.id} key={game.id}>{game.title}</option>)}</select></label><label><span className="sr-only">Filter guide status</span><select value={status} onChange={event=>setStatus(event.target.value)}><option value="all">All statuses</option><option>Published</option><option>Draft</option></select></label><span className="guide-index-count">{filtered.length} {filtered.length===1?"tip":"tips"}</span></div>
+ {filtered.length ? <div className="guide-index-list"><div className="guide-index-columns"><span>Title & game</span><span>Status</span><span>Views as of</span><span>Actions</span></div>{filtered.map(tip=>{const game=games.find(game=>game.id===tip.gameId);return <article key={tip.id}><div className="guide-index-title">{game && <Image src={game.cover} alt="" width={48} height={48}/>}<div><strong>{tip.title}</strong><span>{game?.title ?? "Unknown game"}</span></div></div><span className={`guide-index-status ${tip.status.toLowerCase()}`}>{tip.status === "Published" ? "✓ " : ""}{tip.status}</span><time>{tip.viewsAsOf ? new Date(tip.viewsAsOf).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}) : "Not recorded"}</time><div className="guide-index-actions"><button type="button" onClick={()=>onEdit(tip)} aria-label={`Edit ${tip.title}`}><ActionIcon kind="edit"/></button><button type="button" onClick={()=>onDelete(tip)} aria-label={`Delete ${tip.title}`}><ActionIcon kind="delete"/></button></div></article>})}</div> : <div className="guide-index-empty"><ActionIcon kind="book"/><h3>{tips.length ? "No matching guide tips" : "No guide tips yet"}</h3><p>{tips.length ? "Try a different search, game, or status." : "Add your first guide tip to help players get started."}</p>{tips.length ? <button className="guide-index-primary" type="button" onClick={()=>{setQuery("");setGameId("all");setStatus("all")}}>Clear filters</button> : <button className="guide-index-primary" type="button" onClick={onAdd}><ActionIcon kind="add"/>Add guide tip</button>}</div>}
+ </section>
+}

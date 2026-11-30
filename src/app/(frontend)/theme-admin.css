@@ -1,0 +1,75 @@
+/* Admin components consume the same palettes as the library. No mode-specific overrides. */
+#root .site-shell .admin-shell {
+  --pulse-gold: var(--theme-accent-text);
+  --pulse-muted: var(--theme-muted);
+  background: var(--theme-page);
+  color: var(--theme-ink);
+}
+#root .site-shell .admin-shell :is(.admin-main,.users-workspace,.pulse-dashboard,.reports-workspace,.moderation-workspace,.server-workspace,.revenue-workspace,.settings-workspace) {
+  background: var(--theme-page);
+  color: var(--theme-ink);
+}
+#root .site-shell .admin-shell :is(button,.server-gold-action,.settings-index > a,.golden-return) {
+  color: var(--theme-ink);
+  border-color: var(--theme-border-strong);
+}
+#root .site-shell .admin-shell .close-button { background: var(--theme-raised); color: var(--theme-ink); border-color: var(--theme-border-strong); }
+#root .site-shell .admin-shell :is(.button.primary,.spotlight-edit,.guide-index-primary,.mod-primary,.settings-primary,.revenue-refund-dialog button:last-child) {
+  background: var(--theme-accent);
+  color: var(--theme-on-accent);
+  border-color: var(--theme-accent);
+}
+#root .site-shell .admin-shell :is(button,a:not(.golden-brand)):hover:not(:disabled),
+#root .site-shell .admin-shell :is(button,a:not(.golden-brand)):focus-visible {
+  background: var(--theme-hover);
+  color: var(--theme-on-hover);
+  border-color: var(--theme-accent-text);
+  filter: none;
+}
+#root .site-shell .admin-shell :is(button,a:not(.golden-brand)):is(:hover,:focus-visible):not(:disabled) :is(span,small,strong,svg,p) { color: inherit; }
+#root .site-shell .admin-shell .golden-hour-sidebar nav button:not(.active) { border-color: transparent; }
+#root .site-shell .admin-shell .golden-hour-sidebar nav button.active,
+#root .site-shell .admin-shell .admin-mobile-menu button[aria-current] {
+  background: var(--theme-accent);
+  color: var(--theme-on-accent);
+  border-color: var(--theme-accent);
+}
+#root .site-shell .admin-shell .golden-hour-sidebar nav button svg { color: inherit; }
+#root .site-shell .admin-shell .admin-mobile-menu button[aria-current] svg { color: inherit; }
+#root .site-shell .admin-shell .golden-hour-sidebar nav button.active::before { background: currentColor; }
+#root .site-shell .admin-shell :is(.golden-avatar,.spotlight-avatar,.users-initial) { background: var(--theme-accent); color: var(--theme-on-accent); border-color: var(--theme-accent); }
+#root .site-shell .admin-shell .spotlight-member:is(:hover,:focus-visible) .spotlight-avatar { color: var(--theme-on-accent); }
+#root .site-shell .admin-shell .spotlight-member:is(:hover,:focus-visible) .spotlight-status { background: transparent; color: inherit; }
+#root .site-shell .admin-shell :is(.danger-text,.danger-button,.spotlight-remove,.server-remove,.mod-delete,.settings-reset button) { color: var(--theme-danger); }
+#root .site-shell .admin-shell :is(.danger-text,.danger-button,.spotlight-remove,.server-remove,.mod-delete,.settings-reset button):is(:hover,:focus-visible) { background: var(--theme-hover); color: var(--theme-on-hover); }
+#root .site-shell .admin-shell :is(.demo-dialog,.server-confirm,.revenue-refund-dialog,.settings-reset-dialog,.table-card,.dashboard-card) { background: var(--theme-surface); color: var(--theme-ink); border-color: var(--theme-border-strong); }
+#root .site-shell .admin-shell :is(.demo-dialog,.server-confirm,.revenue-refund-dialog,.settings-reset-dialog) p { color: var(--theme-muted); }
+#root .site-shell .admin-shell :is(.demo-dialog-header,.demo-dialog-actions) { background: var(--theme-surface); border-color: var(--theme-border); }
+#root .site-shell .admin-shell :is(.demo-dialog,.server-confirm,.revenue-refund-dialog,.settings-reset-dialog) :is(h2,h3,label) { color: var(--theme-ink); }
+#root .site-shell .admin-shell :is(input,select,textarea) { color-scheme: inherit; accent-color: var(--theme-accent); }
+#root .site-shell .admin-shell :is(input,select,textarea):focus-visible { border-color: var(--theme-accent-text); }
+#root .site-shell .admin-shell .settings-index > a:is(:hover,:focus-visible) span { color: inherit; }
+#root .site-shell .admin-shell .spotlight-member[aria-pressed="true"] { background: var(--theme-raised); border-left: 3px solid var(--theme-accent-text); }
+#root .site-shell .admin-shell .spotlight-member[aria-pressed="true"]:is(:hover,:focus-visible) { background: var(--theme-hover); color: var(--theme-on-hover); }
+
+/* Hide only navigation scrollbars; wheel, touch and keyboard scrolling remain available. */
+#root .site-shell :is(.admin-sidebar.golden-hour-sidebar,.golden-hour-sidebar nav,.admin-mobile-menu) { scrollbar-width: none; }
+#root .site-shell :is(.admin-sidebar.golden-hour-sidebar,.golden-hour-sidebar nav,.admin-mobile-menu)::-webkit-scrollbar { display: none; width: 0; height: 0; }
+
+/* Chart series keep their identity through theme changes and use line style as well as color. */
+
+#root .site-shell .pulse-grid { stroke: var(--theme-border-strong); }
+#root .site-shell .pulse-post-line { stroke: var(--theme-chart-primary); }
+#root .site-shell .pulse-tip-line { stroke: var(--theme-chart-secondary); stroke-dasharray: 5 4; }
+#root .site-shell .pulse-legend i { background: var(--theme-chart-primary); }
+#root .site-shell .pulse-legend span + span i { background: var(--theme-chart-secondary); border-radius: 0; }
+#root .site-shell :is(.revenue-bar-track i,.pulse-rankings i,.revenue-tier-supporter,.revenue-source-split i) { background: var(--theme-chart-primary); }
+#root .site-shell :is(.revenue-tier-plus,.revenue-source-split > :last-child i) { background: var(--theme-chart-secondary); }
+#root .site-shell .revenue-tier-free { background: var(--theme-chart-tertiary); }
+#root .site-shell .pulse-rankings small { background: var(--theme-raised); color: var(--theme-ink); }
+#root .site-shell .server-resource meter::-webkit-meter-bar { background: var(--theme-raised); border-color: var(--theme-border-strong); }
+#root .site-shell .server-resource meter::-webkit-meter-optimum-value,
+#root .site-shell .server-resource meter::-webkit-meter-suboptimum-value,
+#root .site-shell .server-resource meter::-webkit-meter-even-less-good-value { background: var(--theme-accent-text); }
+#root .site-shell .server-resource meter::-moz-meter-bar { background: var(--theme-accent-text); }
+.site-shell .golden-brand .golden-monogram { color: var(--theme-image-accent); }

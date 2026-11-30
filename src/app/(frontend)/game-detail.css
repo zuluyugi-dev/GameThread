@@ -1,0 +1,108 @@
+/* Approved game-guide reference, simplified to essential action icons. */
+#root .modal-backdrop { padding: 20px; background: #030506b8; backdrop-filter: blur(9px); }
+#root .game-modal { display: block; position: relative; width: min(1100px,100%); height: min(860px,calc(100dvh - 40px)); max-height: calc(100dvh - 40px); overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; border: 1px solid var(--line-strong); border-radius: 20px; background: var(--bg); box-shadow: 0 24px 90px #0008; scroll-padding-top: 64px; }
+#root .game-modal .modal-close-bar { position: sticky; top: 0; height: 0; z-index: 5; }
+#root .game-modal .modal-hero { display: flex; align-items: flex-end; height: auto; min-height: clamp(220px,27dvh,256px); flex: 0 0 auto; }
+#root .game-modal .modal-hero .cover-image { object-position: center; }
+#root .game-modal .modal-shade { position: absolute; inset: 0; background: linear-gradient(90deg,#090b0df5 0%,#090b0db5 38%,transparent 78%),linear-gradient(0deg,#090b0dec,transparent 86%); }
+#root .game-modal .close-button { top: 4px; right: 10px; width: 44px; min-height: 44px; height: 44px; border: 1px solid #ffffff42; border-radius: 50%; background: #16191cd9; color: #fff; }
+#root .game-modal .modal-title { position: relative; inset: auto; width: 100%; min-width: 0; padding: 34px 72px 19px 28px; }
+#root .game-modal .modal-title .eyebrow { color: #f3c766; font-size: calc(10px * var(--text-scale, 1)); letter-spacing: .13em; }
+#root .game-modal .modal-title h2 { margin: 6px 0 5px; color: #f8f6f1; font-size: calc(43px * var(--text-scale, 1)); font-weight: 750; line-height: 1.07; letter-spacing: -.045em; overflow-wrap: anywhere; text-shadow: 0 1px 8px #090b0d; }
+#root .game-modal .detail-byline { margin: 0 0 9px; color: #d0d0ce; font-size: calc(12px * var(--text-scale, 1)); line-height: 1.4; }
+#root .game-modal .detail-summary { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; max-width: 470px; margin: 0 0 12px; color: #eeede8; font-size: calc(13px * var(--text-scale, 1)); line-height: 1.5; }
+#root .game-modal .detail-save { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 13px; border: 1px solid #c9c9c7a1; border-radius: 10px; background: #11141688; color: #f6f4ee; font-size: calc(12px * var(--text-scale, 1)); font-weight: 500; cursor: pointer; }
+#root .game-modal .detail-save:hover { border-color: #f3c766; color: #f3c766; }
+#root .game-modal .detail-save[aria-pressed="true"] { color: #f3c766; border-color: #c2a461; }
+#root .game-modal .detail-save[aria-pressed="true"] .icon { fill: #f3c766; }
+#root .game-modal .modal-tools { min-height: 49px; padding: 4px 27px; gap: 20px; border-block: 1px solid var(--line); background: var(--panel); color: var(--muted); }
+.detail-rating { display: flex; align-items: center; gap: 10px; }
+#root .game-modal .detail-rating .stars { font-size: calc(19px * var(--text-scale, 1)); letter-spacing: -1px; }
+#root .game-modal .modal-tools > span, #root .game-modal .detail-rating > span:last-child { font-size: calc(12px * var(--text-scale, 1)); }
+#root .game-modal .modal-tools strong { color: var(--text); font-weight: 600; }
+.detail-difficulty, .detail-plays { padding-left: 20px; border-left: 1px solid var(--line-strong); }
+#root .game-modal .read-button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; margin-left: auto; padding: 0 13px; border: 1px solid var(--line-strong); border-radius: 9px; background: transparent; color: var(--text); font-size: calc(12px * var(--text-scale, 1)); }
+#root .game-modal .read-button:hover { color: var(--yellow); border-color: var(--yellow); }
+#root .game-modal .modal-tabs { position: sticky; top: 0; z-index: 3; width: 100%; gap: 10px; padding-inline: 24px 72px; background: var(--bg); scrollbar-width: thin; }
+#root .game-modal .modal-tabs button { min-height: 48px; padding-inline: 8px; color: var(--muted); font-size: calc(12px * var(--text-scale, 1)); font-weight: 500; text-transform: none; border-bottom: 3px solid transparent; }
+#root .game-modal .modal-tabs button.active { color: var(--yellow); border-color: var(--yellow); font-weight: 650; }
+#root .game-modal .modal-tabs button:hover { color: var(--text); }
+#root .game-modal .modal-content { min-height: calc(100% - 120px); overflow: visible; scrollbar-gutter: auto; padding: 23px 27px 25px; background: var(--bg); outline-offset: -4px; }
+.detail-overview { display: grid; grid-template-columns: minmax(0,1.8fr) minmax(230px,1fr); align-items: start; gap: 24px; }
+#root .game-modal .detail-story > h3 { margin: 0 0 12px; font-size: calc(27px * var(--text-scale, 1)); font-weight: 700; line-height: 1.2; letter-spacing: -.035em; }
+#root .game-modal .detail-story > .lead { margin: 0; color: var(--muted); font-size: calc(14px * var(--text-scale, 1)); line-height: 1.65; }
+.detail-features { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; margin-top: 20px; }
+.detail-features article { padding: 15px 13px; border: 1px solid var(--line); border-radius: 12px; background: linear-gradient(120deg,var(--panel-2),var(--panel)); }
+#root .game-modal .detail-features h4 { margin: 0; font-size: calc(13px * var(--text-scale, 1)); font-weight: 650; line-height: 1.4; }
+.detail-features p { margin: 7px 0 0; color: var(--muted); font-size: calc(11px * var(--text-scale, 1)); line-height: 1.5; }
+.detail-at-glance { padding: 19px; border: 1px solid var(--line-strong); border-radius: 14px; background: linear-gradient(120deg,var(--panel-2),var(--panel)); }
+#root .game-modal .detail-at-glance h3 { margin: 0 0 12px; font-size: calc(20px * var(--text-scale, 1)); font-weight: 650; letter-spacing: -.025em; }
+.detail-at-glance dl { margin: 0; }
+.detail-at-glance dl > div { display: grid; grid-template-columns: 80px minmax(0,1fr); gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); font-size: calc(12px * var(--text-scale, 1)); line-height: 1.4; }
+.detail-at-glance dt { color: var(--muted); }
+.detail-at-glance dd { margin: 0; color: var(--text); overflow-wrap: anywhere; }
+.detail-gallery { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; margin-top: 22px; }
+.detail-gallery figure { min-width: 0; margin: 0; }
+.detail-gallery figure > div { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--line); border-radius: 11px; background: var(--panel-2); }
+.detail-gallery img { object-fit: contain; }
+.detail-gallery figcaption { margin: 7px 0 0; color: var(--faint); font-size: calc(10px * var(--text-scale, 1)); line-height: 1.4; }
+#root .game-modal .modal-footer { flex: 0 0 auto; min-height: 67px; padding: 10px 26px; gap: 18px; border-color: var(--line); background: var(--panel); }
+#root .game-modal .modal-footer .status { display: inline-flex; align-items: center; gap: 8px; border: none; padding: 0; background: none; color: var(--text); font-size: calc(12px * var(--text-scale, 1)); font-weight: 500; text-transform: none; letter-spacing: 0; }
+.detail-status-dot { width: 8px; height: 8px; border-radius: 50%; background: #87c777; }
+.checked .detail-status-dot { background: #e4b760; }
+#root .game-modal .modal-footer p { margin: 0; padding-left: 18px; border-left: 1px solid var(--line-strong); max-width: none; color: var(--muted); font-size: calc(11px * var(--text-scale, 1)); text-align: left; }
+#root .game-modal .modal-footer .checkout { min-height: 44px; padding: 0 18px; margin-left: auto; border: 1px solid #fff4; border-radius: 11px; background: #f5f1e9; color: #191a19; font-size: calc(13px * var(--text-scale, 1)); font-weight: 650; }
+#root .game-modal .modal-footer .checkout:hover { background: #fff; }
+@media (max-width: 800px) {
+ #root .game-modal .modal-title h2 { font-size: calc(36px * var(--text-scale, 1)); }
+ #root .game-modal .modal-tools { gap: 12px; padding-inline: 20px; }
+ .detail-plays { display: none; }
+ .detail-difficulty { padding-left: 12px; }
+ #root .game-modal .modal-content { padding: 22px 20px; }
+ .detail-overview { grid-template-columns: 1fr; gap: 20px; }
+ .detail-at-glance dl { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 22px; }
+ .detail-at-glance dl > div { grid-template-columns: 75px minmax(0,1fr); }
+ #root .game-modal .modal-footer p { max-width: 220px; }
+}
+@media (max-width: 580px) {
+ #root .modal-backdrop { padding: 8px; }
+ #root .game-modal { height: calc(100dvh - 16px); max-height: calc(100dvh - 16px); border-radius: 16px; }
+ #root .game-modal .modal-hero { min-height: 226px; }
+ #root .game-modal .modal-hero .cover-image { object-position: 62% center; }
+ #root .game-modal .modal-shade { background: linear-gradient(90deg,#090b0ded,#090b0d65),linear-gradient(0deg,#090b0d70,transparent); }
+ #root .game-modal .modal-title { padding: 30px 56px 17px 19px; }
+ #root .game-modal .modal-title .eyebrow { font-size: calc(8px * var(--text-scale, 1)); letter-spacing: .08em; }
+ #root .game-modal .modal-title h2 { font-size: calc(33px * var(--text-scale, 1)); }
+ #root .game-modal .detail-byline { font-size: calc(11px * var(--text-scale, 1)); }
+ #root .game-modal .detail-summary { font-size: calc(12px * var(--text-scale, 1)); }
+ #root .game-modal .detail-save { min-height: 44px; }
+ #root .game-modal .close-button { top: 4px; right: 10px; width: 44px; height: 44px; min-height: 44px; }
+ #root .game-modal .modal-tools { min-height: 62px; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 2px 9px; padding: 8px 17px; }
+ .detail-rating { gap: 7px; }
+ #root .game-modal .detail-rating .stars { font-size: calc(16px * var(--text-scale, 1)); }
+ #root .game-modal .detail-rating > span:last-child { font-size: calc(10px * var(--text-scale, 1)); }
+ #root .game-modal .detail-difficulty { grid-column: 1; padding: 0; border: 0; font-size: calc(10px * var(--text-scale, 1)); }
+ #root .game-modal .read-button { grid-column: 2; grid-row: 1 / 3; min-height: 44px; padding-inline: 10px; font-size: calc(10px * var(--text-scale, 1)); }
+ #root .game-modal .modal-tabs { padding-inline: 12px 8px; gap: 4px; }
+ #root .game-modal .modal-tabs button { min-height: 46px; font-size: calc(11px * var(--text-scale, 1)); }
+ #root .game-modal .modal-content { padding: 20px 17px; }
+ #root .game-modal .detail-story > h3 { font-size: calc(24px * var(--text-scale, 1)); }
+ #root .game-modal .detail-story > .lead { font-size: calc(13px * var(--text-scale, 1)); }
+ .detail-features { grid-template-columns: 1fr; gap: 8px; margin-top: 16px; }
+ .detail-features article { padding: 12px; }
+ .detail-features p { margin-top: 4px; font-size: calc(12px * var(--text-scale, 1)); }
+ .detail-at-glance { padding: 16px; } .detail-at-glance dl { grid-template-columns: 1fr; }
+ .detail-gallery { display: flex; overflow-x: auto; padding-bottom: 10px; }
+ .detail-gallery figure { flex: 0 0 185px; }
+ #root .game-modal .modal-footer { min-height: 66px; padding: 10px 16px; flex-wrap: nowrap; gap: 10px; }
+ #root .game-modal .modal-footer .status { font-size: calc(11px * var(--text-scale, 1)); }
+ #root .game-modal .modal-footer p { display: none; }
+ #root .game-modal .modal-footer .checkout { min-height: 44px; padding-inline: 12px; font-size: calc(12px * var(--text-scale, 1)); }
+}
+@media (max-height: 550px) and (min-width: 581px) {
+ #root .game-modal .modal-hero { min-height: 165px; }
+ #root .game-modal .detail-summary { display: none; }
+ #root .game-modal .modal-title h2 { font-size: calc(33px * var(--text-scale, 1)); }
+ #root .game-modal .modal-tools, #root .game-modal .modal-tabs button { min-height: 40px; }
+ #root .game-modal .modal-footer { min-height: 56px; }
+}
