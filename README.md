@@ -2,7 +2,7 @@
 
 GameThread is a gaming library built with Next.js, React, Tailwind CSS, and MongoDB Atlas for new account sign-ins and saved games. Browsing and the simulated community, subscriptions, and servers remain demo features.
 
-[Run locally](#run-on-windows) · [Source repository](https://github.com/zuluyugi-dev/GameThread)
+[Live site](https://game-thread.netlify.app/) · [Run locally](#run-on-windows) · [Source repository](https://github.com/zuluyugi-dev/GameThread)
 
 ## Run on Windows
 

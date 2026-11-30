@@ -31,14 +31,21 @@ import { LibraryLoading } from "./library-loading"
 
 const title = "GameThread"
 const description = "A gaming library, wiki guide, community, and server hosting experience."
+const socialImage = {
+  url: "/gamethread-social-preview.png",
+  width: 1200,
+  height: 630,
+  alt: "GameThread logo and wordmark on a dark background",
+}
 
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000")),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || (process.env.NETLIFY === "true" ? process.env.URL : undefined) || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000")),
   title,
   description,
   icons: { icon: { url: "/gamethread-favicon-bright-red.png", type: "image/png", sizes: "64x64" } },
-  openGraph: { title, description },
+  openGraph: { title, description, type: "website", images: [socialImage] },
+  twitter: { card: "summary_large_image", title, description, images: [socialImage] },
 }
 
 
