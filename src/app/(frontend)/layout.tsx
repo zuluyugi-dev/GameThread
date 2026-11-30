@@ -44,8 +44,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
-      <head><script dangerouslySetInnerHTML={{ __html: `try{var v=JSON.parse(localStorage.getItem('vera-accessibility')||'{}');document.documentElement.dataset.veraTheme=v.lightMode===false?'dark':'light';document.documentElement.dataset.veraMotion=v.reduceMotion?'reduced':'full';document.documentElement.dataset.veraMode=['default','protanopia','deuteranopia','tritanopia','high-contrast'].includes(v.contrast)?v.contrast:'default'}catch(e){}` }} /></head>
+    <html lang="en" data-vera-theme="dark" data-scroll-behavior="smooth" suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: `try{var v=JSON.parse(localStorage.getItem('vera-accessibility')||'{}');document.documentElement.dataset.veraTheme=v.lightMode===true?'light':'dark';document.documentElement.dataset.veraMotion=v.reduceMotion?'reduced':'full';document.documentElement.dataset.veraMode=['default','protanopia','deuteranopia','tritanopia','high-contrast'].includes(v.contrast)?v.contrast:'default'}catch(e){}` }} /></head>
       <body className="min-h-screen antialiased">
         <VGProvider>
           <div id="root" tabIndex={-1}>

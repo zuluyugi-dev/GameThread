@@ -231,7 +231,7 @@ export default function VeraApp({ games, view = "library" }: { games: GameView[]
   const [textSize, setTextSize] = useState(100)
   const [contrast, setContrast] = useState("default")
   const [reduceMotion, setReduceMotion] = useState(false)
-  const [lightMode, setLightMode] = useState(true)
+  const [lightMode, setLightMode] = useState(false)
   const [dyslexiaFont, setDyslexiaFont] = useState(false)
   const [lineSpacing, setLineSpacing] = useState<"comfortable" | "relaxed" | "extra">("comfortable")
   const [speechRate, setSpeechRate] = useState(1)
@@ -269,7 +269,7 @@ export default function VeraApp({ games, view = "library" }: { games: GameView[]
     setTextSize(Math.min(110, Math.max(100, Number(settings.textSize) || 100)))
     setContrast(settings.contrast ?? "default")
     setReduceMotion(settings.reduceMotion ?? false)
-    setLightMode(settings.lightMode ?? true)
+    setLightMode(settings.lightMode === true)
     setDyslexiaFont(settings.dyslexiaFont ?? false)
     setLineSpacing(settings.lineSpacing ?? "comfortable")
     setSpeechRate(settings.speechRate ?? 1)
@@ -591,12 +591,12 @@ function Library({ reduceMotion, filtered, games, genre, onOpen, onSave, saved, 
         </div>
         <div className="toolbar">
           <label className="search-field"><span className="sr-only">Search games</span><Icon name="search" /><input onChange={(event) => setSearch(event.target.value)} placeholder="Search games, genres, developers…" type="search" value={search} /></label>
-          <label className="select-field"><span className="sr-only">Sort games</span><select onChange={(event) => setSort(event.target.value)} value={sort}><option value="plays">Most played (demo)</option><option value="rating">Top rated (demo)</option><option value="year">Newest</option></select></label>
+          <label className="select-field"><span className="sr-only">Sort games</span><select onChange={(event) => setSort(event.target.value)} value={sort}><option value="plays">Most played</option><option value="rating">Top rated</option><option value="year">Newest</option></select></label>
         </div>
         </div>
         <div className="pills" aria-label="Filter by genre">
           {genres.map((item) => <button className={genre === item ? "pill active" : "pill"} key={item} onClick={() => setGenre(item)} type="button">{item}</button>)}
-          <span className="result-count">{filtered.length} guides · Editorial ratings</span>
+          <span className="result-count">{filtered.length} guides · Editorial ratings · Simulated play counts</span>
         </div>
         {filtered.length === 0 && (savedOnly && saved.length === 0 ? <div className="saved-empty" role="status"><span className="saved-empty-icon"><Icon name="heart" size={22} /></span><h2>No saved games yet</h2><p>{signedIn ? "Save a game from the library and it will appear here." : "Log in and save games to build your collection in this browser."}</p><button className="button primary" onClick={onBrowseAll} type="button">Browse all games <Icon name="arrow" size={15} /></button></div> : <div className="saved-empty" role="status"><h2>No games match your filters</h2><p>Try another search or genre to see more guides.</p><button className="button secondary" onClick={() => { setSearch(""); setGenre("All") }} type="button">Clear filters</button></div>)}
         <div className="game-grid">
