@@ -1,8 +1,8 @@
-# Vera's Gaming Library
+# GameThread
 
-A gaming library preview built with Next.js, React, Tailwind CSS, and MongoDB Atlas for new account sign-ins and saved games. Browsing and the simulated community, subscriptions, and servers remain demo features.
+GameThread is a gaming library built with Next.js, React, Tailwind CSS, and MongoDB Atlas for new account sign-ins and saved games. Browsing and the simulated community, subscriptions, and servers remain demo features.
 
-[Live preview](https://veras-gaming-library.vercel.app) · [Source repository](https://github.com/zuluyugi-dev/GamingLibraryWebsiteDesign)
+[Run locally](#run-on-windows) · [Source repository](https://github.com/zuluyugi-dev/GameThread)
 
 ## Run on Windows
 
@@ -13,7 +13,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-![Library preview](docs/preview.webp)
+![GameThread homepage preview](docs/preview.webp)
 
 Open http://localhost:3000. To use a different port, run `pnpm dev --port 3002`.
 The checked-in `.npmrc` uses pnpm's hoisted layout to avoid dependency symlink permission failures on Windows.
