@@ -96,22 +96,22 @@ html[data-vera-theme="dark"][data-vera-mode="high-contrast"], #root .site-shell.
   color-scheme: dark;
 }
 :root, html[data-vera-theme="light"][data-vera-mode="default"], #root .site-shell.mode-default.light-mode {
-  --theme-page: #e0dbd8;
-  --theme-surface: #faf5f1;
-  --theme-raised: #eee8e4;
-  --theme-border: #cec6c1;
-  --theme-border-strong: #8b807c;
-  --theme-ink: #292f36;
-  --theme-muted: #50565e;
-  --theme-subtle: #5e5c5c;
+  --theme-page: #fff;
+  --theme-surface: #fff;
+  --theme-raised: #f5f5f5;
+  --theme-border: #dedede;
+  --theme-border-strong: #808080;
+  --theme-ink: #242424;
+  --theme-muted: #535353;
+  --theme-subtle: #606060;
   --theme-accent: #a41f13;
-  --theme-on-accent: #faf5f1;
+  --theme-on-accent: #fff;
   --theme-accent-text: #a41f13;
-  --theme-hover: #f0d9d4;
+  --theme-hover: #ededed;
   --theme-on-hover: #7e170f;
   --theme-image-accent: #ff7568;
   --theme-danger: #a41f13;
-  --theme-scroll: #8b807c;
+  --theme-scroll: #808080;
   color-scheme: light;
 }
 html[data-vera-theme="light"][data-vera-mode="protanopia"], #root .site-shell.mode-protanopia.light-mode {
@@ -189,6 +189,12 @@ html[data-vera-theme="light"][data-vera-mode="high-contrast"], #root .site-shell
   --theme-danger: #b42336;
   --theme-scroll: #000;
   color-scheme: light;
+}
+html[data-vera-theme="dark"][data-vera-oled]:not([data-vera-mode="high-contrast"]),
+html[data-vera-oled] #root .site-shell:not(.light-mode,.mode-high-contrast) {
+  --theme-page: #000;
+  --theme-surface: #111;
+  --theme-raised: #1c1c1c;
 }
 #root .site-shell {
  --bg:var(--theme-page); --panel:var(--theme-surface); --panel-2:var(--theme-raised); --glass:var(--theme-surface);

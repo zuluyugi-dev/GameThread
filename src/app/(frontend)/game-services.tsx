@@ -61,6 +61,9 @@ export function Newsroom({ games,onOpen }: {games:GameView[];onOpen:(game:GameVi
   const [selected,setSelected]=useState("")
   const [live,setLive]=useState<typeof snapshot>([])
   const [limit,setLimit]=useState(6)
+  const [showAll, setShowAll] = useState(false)
+  const [featuredIndex, setFeaturedIndex] = useState(0)
+  const featuredTrack = useRef<HTMLDivElement>(null)
   const [preview, setPreview] = useState<NewsStory | null>(null)
   useEffect(()=>{
     const controller=new AbortController()
@@ -83,6 +86,9 @@ export function Newsroom({ games,onOpen }: {games:GameView[];onOpen:(game:GameVi
     setSelected(slug)
     setLive([])
     setLimit(6)
+    setShowAll(false)
+    setFeaturedIndex(0)
+    if (featuredTrack.current) featuredTrack.current.scrollLeft = 0
   }
 
   function renderStory(story: NewsStory, layout: "lead" | "preview" | "feed") {
@@ -90,11 +96,11 @@ export function Newsroom({ games,onOpen }: {games:GameView[];onOpen:(game:GameVi
     if (!game) return null
     return <article className={`gt-story gt-story-${layout}`} key={story.url}>
       <div className="gt-story-art">
-        <Image src={featuredArtworkPath(game.slug, featuredArtworkCount(game.slug) - 1)} alt="" fill sizes={layout === "lead" ? "(max-width: 820px) 100vw, 800px" : "(max-width: 540px) 35vw, 260px"} />
+        <Image src={featuredArtworkPath(game.slug, featuredArtworkCount(game.slug) - 1)} alt="" fill sizes={layout === "feed" ? "(max-width: 820px) 30vw, 260px" : layout === "lead" ? "(max-width: 820px) 100vw, 800px" : "(max-width: 820px) 100vw, 260px"} />
       </div>
       <div className="gt-story-copy">
         <p className="gt-story-meta"><strong>{story.outlet || game.title}</strong><time dateTime={story.date}>{newsDate.format(new Date(story.date + "T00:00:00Z"))}</time></p>
-        <h3><button className="gt-story-open" type="button" onClick={() => setPreview(story)}>{story.title}</button></h3>
+        <h3><button className="gt-story-open" type="button" onClick={() => setPreview(story)}>{story.title}{layout !== "feed" && <span className="gt-story-read" aria-hidden="true">Read story <span>→</span></span>}</button></h3>
         {layout === "lead" && story.summary && <p className="gt-lead-summary">{story.summary}</p>}
       </div>
     </article>
@@ -109,13 +115,31 @@ export function Newsroom({ games,onOpen }: {games:GameView[];onOpen:(game:GameVi
     {featured.length > 0 && <div className="gt-news-desk">
       <section aria-labelledby="gt-featured-stories">
         <h2 className="gt-news-section-title" id="gt-featured-stories">Top stories</h2>
-        {renderStory(featured[0], "lead")}
-        {featured.length > 1 && <div className="gt-news-previews">{featured.slice(1).map(story => renderStory(story,"preview"))}</div>}
+        <div className="gt-news-featured" ref={featuredTrack} onScroll={event => {
+          const track = event.currentTarget
+          const first = track.firstElementChild as HTMLElement | null
+          if (first && track.clientWidth) setFeaturedIndex(Math.round(track.scrollLeft / first.offsetWidth))
+        }}>
+          {featured.map((story, index) => renderStory(story, index === 0 ? "lead" : "preview"))}
+        </div>
+        {featured.length > 1 && <div className="gt-news-dots" role="group" aria-label="Featured stories">
+          {featured.map((story, index) => <button type="button" key={story.url} aria-label={`Show story ${index + 1} of ${featured.length}`} aria-current={featuredIndex === index ? "true" : undefined} onClick={() => {
+            const track = featuredTrack.current
+            if (track) track.scrollTo({ left: index * track.clientWidth, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" })
+          }}><span /></button>)}
+        </div>}
       </section>
       {feed.length > 0 && <section className="gt-news-latest" aria-labelledby="gt-latest-stories">
-        <h2 className="gt-news-section-title" id="gt-latest-stories">Latest news</h2>
-        {feed.slice(0, limit).map(story => renderStory(story, "feed"))}
-        {feed.length > limit && <button type="button" className="button secondary" onClick={() => setLimit(limit + 6)}>More stories</button>}
+        <div className="gt-news-latest-heading">
+          <h2 className="gt-news-section-title" id="gt-latest-stories">Latest news</h2>
+          {feed.length > 3 && <button type="button" className="gt-news-view-all" aria-expanded={showAll} aria-controls="gt-news-feed" onClick={() => setShowAll(value => !value)}>{showAll ? "Show fewer" : "View all"}</button>}
+        </div>
+        <div id="gt-news-feed" className={showAll ? "gt-news-feed is-expanded" : "gt-news-feed"}>
+          {feed.slice(0, showAll ? feed.length : limit).map((story, index) => (
+            <div className={index >= limit ? "gt-news-mobile-only" : undefined} key={story.url}>{renderStory(story, "feed")}</div>
+          ))}
+        </div>
+        {feed.length > limit && <button type="button" className="button secondary gt-news-more" onClick={() => setLimit(limit + 6)}>More stories</button>}
       </section>}
     </div>}
     {available.length === 0 && <p>No news is available for this game yet.</p>}

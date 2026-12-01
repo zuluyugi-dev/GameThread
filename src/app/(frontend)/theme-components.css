@@ -34,12 +34,10 @@
 #root .site-shell .discussion-composer-avatar { background:var(--theme-raised); color:var(--theme-ink); }
 #root .site-shell .hosting-showcase .hosting-game.active::before,
 #root .site-shell .campfire-guidelines li::before { background:var(--theme-accent); color:var(--theme-on-accent); }
-#root .site-shell .hosting-showcase .hosting-hero { background:linear-gradient(0deg,#151719e8,#15171996 60%,#15171970),url('/game-covers/official/minecraft-feature-1.webp') center 45% / cover; }
 #root .site-shell .profile-cinematic .profile-head::after { background:linear-gradient(0deg,#171714c9,#17171470 45%,#17171438); }
 #root .site-shell :is(.pricing-head,.hosting-hero,.campfire-banner,.modal-hero) .eyebrow,
 #root .site-shell .hosting-showcase .hosting-visual strong { color:var(--theme-image-accent); }
 #root .site-shell .pricing-hero-copy { border-color:var(--theme-image-accent); }
-#root .site-shell .hosting-showcase .hosting-hero .demo-badge { background:#151719e8; color:var(--theme-image-accent); border-color:var(--theme-image-accent); }
 #root .site-shell .hosting-showcase .hosting-grid small { color:#f0f0f0; }
 #root .site-shell .game-modal .detail-save[aria-pressed="true"],
 #root .site-shell .game-modal .detail-save:hover,

@@ -169,7 +169,6 @@ function DemoDialog({ children, labelledBy, onClose, className = "" }: {
 const navItems = [
   ["All Games", "/", "library"],
   ["News", "/news", "news"],
-  ["Ask staff", "/support", "support"],
   ["Saved", "/?saved=1", "library"],
   ["Community", "/community", "community"],
   ["Server Hosting", "/server-hosting", "hosting"],
@@ -232,6 +231,7 @@ export default function VeraApp({ games, view = "library" }: { games: GameView[]
   const [contrast, setContrast] = useState("default")
   const [reduceMotion, setReduceMotion] = useState(false)
   const [lightMode, setLightMode] = useState(false)
+  const [oledMode, setOledMode] = useState(false)
   const [dyslexiaFont, setDyslexiaFont] = useState(false)
   const [lineSpacing, setLineSpacing] = useState<"comfortable" | "relaxed" | "extra">("comfortable")
   const [speechRate, setSpeechRate] = useState(1)
@@ -270,6 +270,7 @@ export default function VeraApp({ games, view = "library" }: { games: GameView[]
     setContrast(settings.contrast ?? "default")
     setReduceMotion(settings.reduceMotion ?? false)
     setLightMode(settings.lightMode === true)
+    setOledMode(settings.oledMode === true && settings.lightMode !== true)
     setDyslexiaFont(settings.dyslexiaFont ?? false)
     setLineSpacing(settings.lineSpacing ?? "comfortable")
     setSpeechRate(settings.speechRate ?? 1)
@@ -278,13 +279,14 @@ export default function VeraApp({ games, view = "library" }: { games: GameView[]
   useEffect(() => {
     if (!accessibilityReady) return
     document.documentElement.dataset.veraTheme = lightMode ? "light" : "dark"
+    document.documentElement.toggleAttribute("data-vera-oled", oledMode)
     document.documentElement.dataset.veraMode = contrast
     document.documentElement.dataset.veraMotion = reduceMotion ? "reduced" : "full"
     try { localStorage.setItem(
       "vera-accessibility",
-      JSON.stringify({ textSize, contrast, reduceMotion, lightMode, dyslexiaFont, lineSpacing, speechRate }),
+      JSON.stringify({ textSize, contrast, reduceMotion, lightMode, oledMode, dyslexiaFont, lineSpacing, speechRate }),
     ) } catch { /* Browsing remains available when storage is disabled. */ }
-  }, [accessibilityReady, textSize, contrast, reduceMotion, lightMode, dyslexiaFont, lineSpacing, speechRate])
+  }, [accessibilityReady, textSize, contrast, reduceMotion, lightMode, oledMode, dyslexiaFont, lineSpacing, speechRate])
 
   useEffect(() => {
     if (!user || !pendingAction.current) return
@@ -403,10 +405,12 @@ export default function VeraApp({ games, view = "library" }: { games: GameView[]
         <SiteSettings
           contrast={contrast}
           lightMode={lightMode}
+          oledMode={oledMode}
           onClose={() => setAccessOpen(false)}
           reduceMotion={reduceMotion}
           setContrast={setContrast}
           setLightMode={setLightMode}
+          setOledMode={setOledMode}
           setReduceMotion={setReduceMotion}
           setTextSize={setTextSize}
           speak={speak}
@@ -961,6 +965,26 @@ function Hosting({ games, runIfAccount }: { games: GameView[]; runIfAccount: (ac
   const [complete, setComplete] = useState(false)
   const [receipt, setReceipt] = useState("")
   const [busy, setBusy] = useState(false)
+  const selectedGame = hostingGames.find((item) => item.title === game) ?? hostingGames[0]
+  const heroArtwork = featuredArtworkPath(selectedGame?.slug ?? "minecraft", 0)
+  const [heroLayers, setHeroLayers] = useState(() => ({ current: heroArtwork, previous: "" }))
+  const requestedArtwork = useRef(heroArtwork)
+  requestedArtwork.current = heroArtwork
+
+  const showHeroArtwork = (artwork: string) => {
+    if (requestedArtwork.current !== artwork) return
+    setHeroLayers((layers) => layers.current === artwork ? layers : { current: artwork, previous: layers.current })
+  }
+
+  const selectHostingGame = (title: string) => {
+    const selected = hostingGames.find((item) => item.title === title)
+    if (!selected) return
+    const artwork = featuredArtworkPath(selected.slug, 0)
+    requestedArtwork.current = artwork
+    setGame(title)
+    setServerName("My " + title + " world")
+    if (heroLayers.previous === artwork) showHeroArtwork(artwork)
+  }
   const selectedPlan = plans.find((item) => item.name === plan) ?? plans[1]
   const discount = settings.tierRules.find((rule) => rule.name === currentUser?.tier)?.hostingDiscount ?? 0
   const total = Math.round(selectedPlan.price * (1 - discount / 100) * 100) / 100
@@ -976,10 +1000,25 @@ function Hosting({ games, runIfAccount }: { games: GameView[]; runIfAccount: (ac
     setError("")
   }
   return <main className="hosting-showcase" id="main-content">
-    <section className="hosting-hero"><div className="hosting-grid"><div><span className="demo-badge">DEMO SERVER HOSTING</span><span className="eyebrow">PLAY TOGETHER. STAY IN CONTROL.</span><h1>Preview a world for your crew.</h1><p>Explore a simulated server setup for selected games, including example backups and controls.</p><a className="button checkout" href="#plans">Build your server <Icon name="arrow" size={16} /></a><small>Hosting is a preview. It does not start a real game server.</small></div><div className="hosting-visual"><Icon name="server" size={80} /><strong>99.9%</strong><span>sample uptime target</span></div></div></section>
-    <section className="content-wrap hosting-content"><div className="game-strip">{hostingGames.map((item) => <button aria-pressed={game === item.title} className={game === item.title ? "hosting-game active" : "hosting-game"} key={item.id} onClick={() => { setGame(item.title); setServerName("My " + item.title + " world") }} type="button"><span className="hosting-thumb"><Image alt={item.coverAlt} className="cover-image" fill sizes="220px" src={item.cover} /></span><strong>{item.title}</strong><small>Hosting preview</small></button>)}</div>
+    <section className="hosting-hero">
+      {[...new Set([heroLayers.previous, heroLayers.current, heroArtwork])].filter(Boolean).map((artwork) => (
+        <Image
+          alt=""
+          className="hosting-hero-art"
+          data-layer={artwork === heroLayers.current ? "current" : artwork === heroLayers.previous ? "previous" : "pending"}
+          fill
+          key={artwork}
+          loading="eager"
+          onLoad={() => showHeroArtwork(artwork)}
+          quality={85}
+          sizes="100vw"
+          src={artwork}
+        />
+      ))}
+      <div className="hosting-grid"><div><span className="eyebrow">PLAY TOGETHER. STAY IN CONTROL.</span><h1>Preview a world for your crew.</h1><p>Explore a simulated server setup for selected games, including example backups and controls.</p><a className="button checkout" href="#plans">Build your server <Icon name="arrow" size={16} /></a><small>Hosting is a preview. It does not start a real game server.</small></div><div className="hosting-visual"><Icon name="server" size={80} /><strong>99.9%</strong><span>sample uptime target</span></div></div></section>
+    <section className="content-wrap hosting-content"><div className="game-strip">{hostingGames.map((item) => <button aria-pressed={game === item.title} className={game === item.title ? "hosting-game active" : "hosting-game"} key={item.id} onClick={() => selectHostingGame(item.title)} type="button"><span className="hosting-thumb"><Image alt={item.coverAlt} className="cover-image" fill sizes="220px" src={item.cover} /></span><strong>{item.title}</strong><small>Hosting preview</small></button>)}</div>
       <div className="config-panel" id="plans"><div className="section-heading"><div><span className="eyebrow">CONFIGURE YOUR PREVIEW</span><h2>Choose a {game} server</h2></div><span className="demo-badge">DEMO</span></div>
-        <div className="config-row"><label>Game<select onChange={(event) => { setGame(event.target.value); setServerName("My " + event.target.value + " world") }} value={game}>{hostingGames.map((item) => <option key={item.id}>{item.title}</option>)}</select></label><label>Region<select onChange={(event) => setRegion(event.target.value)} value={region}><option>Manila</option><option>Singapore</option><option>Tokyo</option></select></label></div>
+        <div className="config-row"><label>Game<select onChange={(event) => selectHostingGame(event.target.value)} value={game}>{hostingGames.map((item) => <option key={item.id}>{item.title}</option>)}</select></label><label>Region<select onChange={(event) => setRegion(event.target.value)} value={region}><option>Manila</option><option>Singapore</option><option>Tokyo</option></select></label></div>
         <div className="plan-grid">{plans.map((item) => <button aria-pressed={plan === item.name} className={plan === item.name ? "hosting-plan selected" : "hosting-plan"} key={item.name} onClick={() => setPlan(item.name)} type="button">{item.name === "Standard" && <span className="popular">EXAMPLE PLAN</span>}<Icon name="server" /><h3>{item.name}</h3><div className="price">P{item.price}<small>/month</small></div><ul><li><Icon name="check" size={14} /> {item.slots} player slots</li><li><Icon name="check" size={14} /> {item.ram} GB RAM</li><li><Icon name="check" size={14} /> Daily backup demo</li><li><Icon name="check" size={14} /> Mod support preview</li></ul></button>)}</div>
         <div className="request-panel"><div><span className="eyebrow">REQUEST SUMMARY</span><strong>{game} · {plan} · {region}</strong><small>{discount ? discount + "% member discount · " : ""}Demo only. No real payment or server.</small></div><button className="button checkout" onClick={() => runIfAccount(() => { setError(""); setComplete(false); setRequestOpen(true) })} type="button">Review request <Icon name="arrow" size={15} /></button></div>
       </div>
@@ -1164,8 +1203,8 @@ function MyServers({ notify }: { notify: (value: string) => void }) {
   </main>
 }
 
-function SiteSettings({ contrast, lightMode, onClose, reduceMotion, setContrast, setLightMode, setReduceMotion, setTextSize, speak, textSize, dyslexiaFont, setDyslexiaFont, lineSpacing, setLineSpacing, speechRate, setSpeechRate, readAloud }: {
-  contrast: string; lightMode: boolean; onClose: () => void; reduceMotion: boolean
+function SiteSettings({ contrast, lightMode, oledMode, setOledMode, onClose, reduceMotion, setContrast, setLightMode, setReduceMotion, setTextSize, speak, textSize, dyslexiaFont, setDyslexiaFont, lineSpacing, setLineSpacing, speechRate, setSpeechRate, readAloud }: {
+  contrast: string; lightMode: boolean; oledMode: boolean; setOledMode: (value: boolean) => void; onClose: () => void; reduceMotion: boolean
   setContrast: (value: string) => void; setLightMode: (value: boolean) => void
   setReduceMotion: (value: boolean) => void; setTextSize: (value: number) => void
   speak: (text?: string) => void; textSize: number
@@ -1197,7 +1236,8 @@ function SiteSettings({ contrast, lightMode, onClose, reduceMotion, setContrast,
   return <aside aria-labelledby="site-settings-title" aria-modal="true" className="access-panel" ref={panelRef} role="dialog" tabIndex={-1}>
     <div className="panel-head"><div><h2 id="site-settings-title">Settings</h2></div><button aria-label="Close settings" className="icon-button" onClick={onClose} type="button"><Icon name="close" /></button></div>
     <h3>Appearance</h3>
-    <label className="toggle-row"><span><strong>Light mode</strong><small aria-hidden="true">{lightMode ? "Light theme active" : "Dark theme active"}</small></span><input checked={lightMode} onChange={(event) => setLightMode(event.target.checked)} type="checkbox" role="switch" /></label>
+    <label className="toggle-row"><span><strong>Light mode</strong><small aria-hidden="true">{lightMode ? "Light theme active" : oledMode ? "OLED dark theme active" : "Dark theme active"}</small></span><input checked={lightMode} onChange={(event) => { setLightMode(event.target.checked); if (event.target.checked) setOledMode(false) }} type="checkbox" role="switch" /></label>
+    <label className="toggle-row"><span><strong>OLED dark mode</strong><small>Use a pure black background.</small></span><input aria-label="OLED dark mode" checked={oledMode} onChange={(event) => { setOledMode(event.target.checked); if (event.target.checked) setLightMode(false) }} type="checkbox" role="switch" /></label>
     <h3>Accessibility</h3>
     <label>Color palette<select aria-label="Color palette" onChange={(event) => setContrast(event.target.value)} value={contrast}><option value="default">Default</option><option value="protanopia">Protanopia</option><option value="deuteranopia">Deuteranopia</option><option value="tritanopia">Tritanopia</option><option value="high-contrast">High contrast</option></select></label>
     <div className="text-size-setting"><span id="text-size-label">Text size</span><div aria-labelledby="text-size-label" className="text-size-stepper" role="group"><button aria-label="Decrease text size" disabled={textSize <= 100} onClick={() => setTextSize(Math.max(100, textSize - 5))} type="button">−</button><output aria-live="polite">{textSize}%</output><button aria-label="Increase text size" disabled={textSize >= 110} onClick={() => setTextSize(Math.min(110, textSize + 5))} type="button">+</button></div><small>100–110% · Applies across the library</small></div>
@@ -1205,7 +1245,7 @@ function SiteSettings({ contrast, lightMode, onClose, reduceMotion, setContrast,
     <label>Line spacing<select aria-label="Line spacing" onChange={(event) => setLineSpacing(event.target.value as typeof lineSpacing)} value={lineSpacing}><option value="comfortable">Comfortable</option><option value="relaxed">Relaxed</option><option value="extra">Extra relaxed</option></select></label>
     <label className="toggle-row"><span><strong>Reduce motion</strong><small>Minimize animation and transitions</small></span><input checked={reduceMotion} onChange={(event) => setReduceMotion(event.target.checked)} type="checkbox" /></label>
     <div className="tts-control"><span className="eyebrow">READ THIS PAGE ALOUD</span><p aria-live="polite" className="speech-status" role="status">{readAloud.status}</p><div><button aria-label={readAloud.state === "paused" ? "Resume read aloud" : "Play read aloud"} disabled={!readAloud.supported || readAloud.state === "playing"} onClick={() => speak()} type="button"><Icon name="play" /></button><button aria-label="Pause read aloud" disabled={readAloud.state !== "playing"} onClick={readAloud.pause} type="button"><Icon name="pause" /></button><button aria-label="Stop read aloud" disabled={readAloud.state === "idle"} onClick={readAloud.stop} type="button"><Icon name="stop" /></button><select aria-label="Speech speed" disabled={!readAloud.supported} onChange={(event) => { setSpeechRate(Number(event.target.value)); if (readAloud.state !== "idle") readAloud.stop() }} value={speechRate}><option value="0.75">0.75×</option><option value="1">1×</option><option value="1.25">1.25×</option></select></div></div>
-    <button className="button secondary access-reset" onClick={() => { setTextSize(100); setContrast("default"); setReduceMotion(false); setLightMode(false); setDyslexiaFont(false); setLineSpacing("comfortable"); setSpeechRate(1); readAloud.stop() }} type="button">Reset preferences</button>
+    <button className="button secondary access-reset" onClick={() => { setTextSize(100); setContrast("default"); setReduceMotion(false); setLightMode(false); setOledMode(false); setDyslexiaFont(false); setLineSpacing("comfortable"); setSpeechRate(1); readAloud.stop() }} type="button">Reset preferences</button>
     <p className="panel-note">Changes apply immediately and are saved in this browser.</p>
   </aside>
 }

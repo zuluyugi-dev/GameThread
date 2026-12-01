@@ -1,8 +1,20 @@
 #root .hosting-showcase { background: var(--bg); }
-#root .hosting-showcase .hosting-hero { position: relative; padding: 62px 24px 95px; border: 0; background: linear-gradient(0deg,var(--bg),#090b0da6 60%,#090b0d70),url('/game-covers/official/minecraft-feature-1.webp') center 45% / cover; }
+#root .hosting-showcase .hosting-hero { position: relative; isolation: isolate; padding: 62px 24px 95px; border: 0; background: #151719; }
+.hosting-hero-art { position: absolute; object-fit: cover; object-position: center 45%; pointer-events: none; }
+.hosting-hero-art[data-layer="pending"] { opacity: 0; z-index: -4; }
+.hosting-hero-art[data-layer="previous"] { z-index: -3; }
+.hosting-hero-art[data-layer="current"] { z-index: -2; }
+.hosting-hero:has(.hosting-hero-art[data-layer="previous"]) .hosting-hero-art[data-layer="current"] {
+  animation: hosting-art-fade 600ms ease-out both;
+}
+@keyframes hosting-art-fade { from { opacity: 0; } to { opacity: 1; } }
+.reduce-motion .hosting-hero:has(.hosting-hero-art[data-layer="previous"]) .hosting-hero-art[data-layer="current"] { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .hosting-hero:has(.hosting-hero-art[data-layer="previous"]) .hosting-hero-art[data-layer="current"] { animation: none; }
+}
+.hosting-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg,#151719e8,#15171996 60%,#15171970); pointer-events: none; }
 #root .hosting-showcase .hosting-grid { display: block; width: min(1180px,100%); text-align: center; }
 #root .hosting-showcase .hosting-grid > div:first-child { display: flex; flex-direction: column; align-items: center; }
-#root .hosting-showcase .hosting-hero .demo-badge { margin-bottom: 18px; padding: 7px 14px; border-color: #e5c77b80; border-radius: 999px; color: #f3d288; background: #16191bd9; }
 #root .hosting-showcase .hosting-hero .eyebrow { color: #e9d49e; font-size: 11px; letter-spacing: .15em; }
 #root .hosting-showcase .hosting-grid h1 { max-width: none; margin: 16px 0; color: #fff; font-size: calc(clamp(36px,4.5vw,65px) * var(--text-scale,1)); line-height: 1.08; letter-spacing: -.045em; }
 #root .hosting-showcase .hosting-grid p { max-width: 650px; margin: 0 auto 20px; color: #e1e0dc; font-size: calc(16px * var(--text-scale,1)); line-height: 1.6; }
